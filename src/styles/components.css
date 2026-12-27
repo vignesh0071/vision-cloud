@@ -754,8 +754,19 @@
   line-height: 1.42;
 }
 
+/* Tablet Hero Image Framing (<= 1024px) */
+@media (max-width: 1024px) {
+  .hero-video-bg .cinematic-video__poster {
+    object-position: 52% center;
+  }
+}
+
 /* Mobile Hero Refinements (<= 767px) */
 @media (max-width: 767px) {
+  .hero-video-bg .cinematic-video__poster {
+    object-position: 56% center;
+  }
+
   .hero-viewport {
     min-height: auto;
     display: block;

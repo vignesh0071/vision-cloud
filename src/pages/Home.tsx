@@ -19,7 +19,7 @@ import {
   Sparkles,
   ExternalLink
 } from 'lucide-react';
-import { CinematicVideoBackground } from '../components/media/CinematicVideoBackground';
+import { HeroImageBackground } from '../components/media/HeroImageBackground';
 import { Container } from '../components/common/Container';
 import { Badge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
@@ -67,15 +67,13 @@ export const Home: React.FC = () => {
     <div className="page-home">
       {/* SECTION A: CINEMATIC HERO */}
       <section className="hero-viewport">
-        <CinematicVideoBackground
-          videoSrc="/videos/vision-hero-loop.mp4"
-          mobileVideoSrc="/videos/vision-hero-loop-mobile.mp4"
-          posterSrc="/images/hero-background-poster.jpg"
-          posterWebp="/images/hero-background-poster.webp"
+        <HeroImageBackground
+          imageSrc="/images/hero-background-poster.jpg"
+          imageWebp="/images/hero-background-poster.webp"
+          width={1920}
+          height={1080}
           overlayOpacity={0.52}
           overlayTheme="mocha"
-          objectPosition="center center"
-          isHero={true}
           className="hero-video-bg"
         >
           <div className="hero-section">
@@ -136,7 +134,7 @@ export const Home: React.FC = () => {
               </div>
             </Container>
           </div>
-        </CinematicVideoBackground>
+        </HeroImageBackground>
       </section>
 
       {/* SECTION B: CORE ENGINEERING PILLARS (DISTINCT FEATURE STRIP SECTION) */}
