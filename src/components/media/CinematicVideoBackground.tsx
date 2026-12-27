@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 export interface CinematicVideoBackgroundProps {
@@ -19,8 +19,8 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
   mobileVideoSrc,
   posterSrc,
   posterWebp,
-  overlayOpacity = 0.72,
-  objectPosition = 'center center',
+  overlayOpacity = 0.52,
+  objectPosition,
   isHero = true,
   overlayTheme = 'mocha',
   className = '',
@@ -28,68 +28,108 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  
+
   const [videoReady, setVideoReady] = useState(false);
   const [hasError, setHasError] = useState(false);
+
+  // Select mobile video source synchronously before first render so mobile browsers
+  // do not initiate an unnecessary download of the desktop video.
   const [activeSrc, setActiveSrc] = useState(() => {
     if (typeof window !== 'undefined' && window.innerWidth < 768 && mobileVideoSrc) {
       return mobileVideoSrc;
     }
     return videoSrc;
   });
+
   const prefersReducedMotion = useReducedMotion();
 
-  // Keep video source synced if props change
+  // Keep source aligned if props change or viewport crosses breakpoint
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const isMobile = window.innerWidth < 768;
-    setActiveSrc(isMobile && mobileVideoSrc ? mobileVideoSrc : videoSrc);
+    const desired = isMobile && mobileVideoSrc ? mobileVideoSrc : videoSrc;
+    setActiveSrc((prev) => (prev === desired ? prev : desired));
   }, [videoSrc, mobileVideoSrc]);
 
-  // Video playback and intersection observer
+  const attemptPlay = useCallback((video: HTMLVideoElement | null) => {
+    if (!video || prefersReducedMotion || hasError) return;
+    // Imperatively enforce mute & inline attributes for strict autoplay policies
+    // (React does not always reflect defaultMuted/muted cleanly on initial mount).
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => {
+          if (video.readyState >= 2) {
+            setVideoReady(true);
+          }
+        })
+        .catch((err) => {
+          console.debug('[CinematicVideoBackground] Autoplay deferred:', err?.name || err);
+        });
+    }
+  }, [prefersReducedMotion, hasError]);
+
+  // Start playback immediately on mount, resume on tab focus, pause only when off-screen
   useEffect(() => {
     const video = videoRef.current;
     if (!video || prefersReducedMotion || hasError) return;
 
-    // Handle intersection observer to pause when off-screen
+    attemptPlay(video);
+
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+    }
+
+    const handleVisibility = () => {
+      if (!document.hidden && video.paused) {
+        attemptPlay(video);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
     let observer: IntersectionObserver | null = null;
-    
-    if ('IntersectionObserver' in window) {
+    if ('IntersectionObserver' in window && containerRef.current) {
       observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              const playPromise = video.play();
-              if (playPromise !== undefined) {
-                playPromise.catch((err) => {
-                  // Autoplay policy or error, fallback to poster
-                  console.debug('[CinematicVideoBackground] Playback caught:', err.name);
-                });
-              }
+              if (video.paused) attemptPlay(video);
             } else {
               video.pause();
             }
           });
         },
-        { threshold: 0.15 }
+        { threshold: 0.01 }
       );
-
-      if (containerRef.current) {
-        observer.observe(containerRef.current);
-      }
-    } else {
-      // Fallback: play directly
-      video.play().catch(() => {});
+      observer.observe(containerRef.current);
     }
 
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
       if (observer) observer.disconnect();
     };
-  }, [prefersReducedMotion, hasError, activeSrc]);
+  }, [prefersReducedMotion, hasError, activeSrc, attemptPlay]);
 
-  const handleVideoCanPlay = () => {
-    // Smoothly fade video into view
-    setVideoReady(true);
+  const markReadyIfFramesAvailable = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget;
+    if (video.readyState >= 2) {
+      setVideoReady(true);
+    }
+  };
+
+  const handleVideoLoadedData = (e: React.SyntheticEvent<HTMLVideoElement>) => {
+    const video = e.currentTarget;
+    markReadyIfFramesAvailable(e);
+    if (video.paused) {
+      attemptPlay(video);
+    }
   };
 
   const handleVideoError = () => {
@@ -98,7 +138,6 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
     setVideoReady(false);
   };
 
-  // Determine overlay gradient based on theme
   const overlayStyle: React.CSSProperties = {
     opacity: overlayOpacity,
     background:
@@ -117,36 +156,43 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
       {/* LAYER 1: Solid background fallback color */}
       <div className="cinematic-video__layer-bg" aria-hidden="true" />
 
-      {/* LAYER 2: High-resolution Poster Image (always rendered first, zero layout shift) */}
+      {/* LAYER 2: Temporary Poster Image fallback (fades out once video frames play) */}
       <picture aria-hidden="true">
         {posterWebp && <source srcSet={posterWebp} type="image/webp" />}
         <img
           src={posterSrc}
           alt=""
+          width={1920}
+          height={1080}
           loading={isHero ? 'eager' : 'lazy'}
+          decoding="async"
           fetchPriority={isHero ? 'high' : 'auto'}
           className={`cinematic-video__poster ${videoReady ? 'cinematic-video__poster--hidden' : ''}`}
-          style={{ objectPosition }}
+          style={objectPosition ? { objectPosition } : undefined}
         />
       </picture>
 
-      {/* LAYER 3: Hardware-accelerated Video Element (if reduced motion is false & no error) */}
+      {/* LAYER 3: Hardware-accelerated Looping Video Element */}
       {!prefersReducedMotion && !hasError && (
         <video
+          key={activeSrc}
           ref={videoRef}
           src={activeSrc}
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload={isHero ? 'auto' : 'metadata'}
           aria-hidden="true"
           tabIndex={-1}
-          onCanPlayThrough={handleVideoCanPlay}
+          onLoadedData={handleVideoLoadedData}
+          onCanPlay={handleVideoLoadedData}
+          onCanPlayThrough={handleVideoLoadedData}
           onPlaying={() => setVideoReady(true)}
+          onTimeUpdate={markReadyIfFramesAvailable}
           onError={handleVideoError}
           className={`cinematic-video__element ${videoReady ? 'cinematic-video__element--ready' : ''}`}
-          style={{ objectPosition }}
+          style={objectPosition ? { objectPosition } : undefined}
         />
       )}
 

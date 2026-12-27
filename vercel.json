@@ -25,7 +25,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|images/|videos/|favicon|apple-touch-icon|icons\\.svg|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|assets/|images/|videos/|favicon|apple-touch-icon|android-chrome|site\\.webmanifest|icons\\.svg|robots\\.txt|sitemap\\.xml).*)",
       "destination": "/index.html"
     }
   ],
