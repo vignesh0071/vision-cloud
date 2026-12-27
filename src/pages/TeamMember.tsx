@@ -15,6 +15,8 @@ import { ProfileAvatar } from '../components/team/ProfileAvatar';
 import { teamData } from '../data/team';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { DIRECT_WHATSAPP_BASE } from '../config/contact';
+import { StructuredData } from '../components/seo/StructuredData';
+import { buildPersonSchema } from '../config/site';
 
 export const TeamMember: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -51,6 +53,16 @@ export const TeamMember: React.FC = () => {
 
   return (
     <div className="page-team-member">
+      <StructuredData
+        id={`person-${member.slug}`}
+        data={buildPersonSchema({
+          name: member.name,
+          jobTitle: member.role,
+          description: member.roleOverview,
+          path: `/team/${member.slug}`,
+          knowsAbout: member.disciplines
+        })}
+      />
       {/* Header & Breadcrumbs */}
       <section
         className="section-pad--compact bg-ivory"

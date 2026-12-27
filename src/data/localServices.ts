@@ -25,6 +25,8 @@ export interface LocalServicePageData {
     answer: string;
   }>;
   relatedSlugs: string[];
+  areaServedLabel?: string;
+  nearbyAreas?: string[];
 }
 
 export const localServicesData: LocalServicePageData[] = [
@@ -391,6 +393,306 @@ export const localServicesData: LocalServicePageData[] = [
       'website-development-thoothukudi',
       'software-development-thoothukudi',
       'app-development-thoothukudi'
+    ]
+  },
+  {
+    slug: 'website-development-tiruchendur',
+    path: '/website-development-tiruchendur',
+    areaServedLabel: 'Tiruchendur',
+    nearbyAreas: ['Kayalpattinam', 'Arumuganeri', 'Authoor', 'Thoothukudi'],
+    metaTitle: 'Website Development Near Tiruchendur | Vision Cloud',
+    metaDescription:
+      'Mobile-first website development for businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor. Fast websites, booking portals, and online enquiries by Vision Cloud.',
+    serviceType: 'Website Development',
+    badge: 'WEBSITE DEVELOPMENT · TIRUCHENDUR & COASTAL BELT',
+    h1Prefix: 'Website Development for',
+    h1Highlight: 'Tiruchendur',
+    h1Suffix: '& Coastal Businesses.',
+    intro:
+      'Vision Cloud supports hotels, lodges, retail shops, travel operators, and local service businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor with fast, mobile-first websites designed for visitor discovery and direct WhatsApp or phone bookings.',
+    contactServiceParam: 'Website Design and Development',
+    overviewTitle: 'Built for Visitor-Heavy & Local Mobile Search',
+    overviewParagraphs: [
+      'Customers visiting or living along the Tiruchendur–Kayalpattinam coastal belt search overwhelmingly on smartphones—often on variable mobile networks. A clear, fast-loading website that immediately displays services, room or package details, location directions, and direct contact buttons makes a measurable difference in enquiries.',
+      'As an independent digital engineering studio based in the Thoothukudi region, Vision Cloud collaborates directly with Tiruchendur-area owners remotely and by phone or WhatsApp. We do not operate a separate physical branch office in Tiruchendur; every website is engineered directly by our core team.'
+    ],
+    offeringsTitle: 'Tailored Solutions for the Tiruchendur Area',
+    offerings: [
+      {
+        title: 'Hospitality, Lodge & Travel Websites',
+        description:
+          'Clean mobile websites showcasing rooms, amenities, travel packages, photo galleries, and direct WhatsApp or phone enquiry flows without heavy booking clutter.'
+      },
+      {
+        title: 'Local Retail & Trade Catalogs',
+        description:
+          'Structured product and service pages for family-owned businesses in Kayalpattinam, Arumuganeri, and Authoor expanding visibility beyond word of mouth.'
+      },
+      {
+        title: 'Direct WhatsApp & Call Integration',
+        description:
+          'Clear tap-to-call and pre-filled WhatsApp enquiry buttons so mobile visitors can reach your team in one tap.'
+      },
+      {
+        title: 'Local Search & Technical SEO Setup',
+        description:
+          'Unique titles, meta descriptions, semantic headings, canonical URLs, and fast asset delivery structured for Google Search discoverability.'
+      }
+    ],
+    whoItHelpsTitle: 'Local Businesses We Serve Here',
+    whoItHelps: [
+      'Hotels, guest houses, and travel services near Tiruchendur',
+      'Merchant and retail businesses across Kayalpattinam and Arumuganeri',
+      'Agricultural, seafood, and specialty trade suppliers near Authoor',
+      'Independent professionals and clinics seeking a credible website'
+    ],
+    technologies: ['React', 'TypeScript', 'Next.js', 'Vite', 'Mobile-First CSS', 'WCAG 2.1 AA'],
+    faqs: [
+      {
+        question: 'Which company develops professional business websites near Tiruchendur?',
+        answer:
+          'Vision Cloud is an independent digital engineering brand in the Thoothukudi region that designs and develops responsive business websites, hospitality portals, and enquiry-focused web platforms for clients in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor.'
+      },
+      {
+        question: 'Can a lodge or travel business in Tiruchendur take enquiries via WhatsApp?',
+        answer:
+          'Yes. We can integrate direct click-to-call and pre-filled WhatsApp enquiry actions alongside structured service and room pages so customers can contact you quickly from mobile search.'
+      },
+      {
+        question: 'Does Vision Cloud have a branch office in Tiruchendur?',
+        answer:
+          'No. Vision Cloud operates as an independent engineering studio serving Thoothukudi district remotely and through direct project consultations by phone (+91 90872 40937), WhatsApp, and email.'
+      }
+    ],
+    relatedSlugs: [
+      'website-development-thoothukudi',
+      'ecommerce-development-thoothukudi',
+      'website-development-sathankulam'
+    ]
+  },
+  {
+    slug: 'website-development-kovilpatti',
+    path: '/website-development-kovilpatti',
+    areaServedLabel: 'Kovilpatti',
+    nearbyAreas: ['Ettayapuram', 'Vilathikulam', 'Ottapidaram', 'Thoothukudi'],
+    metaTitle: 'Website & E-commerce Development Near Kovilpatti | Vision Cloud',
+    metaDescription:
+      'Business websites, B2B product catalogs, and e-commerce development for Kovilpatti, Ettayapuram, and Vilathikulam manufacturers, wholesalers, and traders.',
+    serviceType: 'Website Development',
+    badge: 'WEBSITE & E-COMMERCE · KOVILPATTI BELT',
+    h1Prefix: 'Websites & Online Catalogs for',
+    h1Highlight: 'Kovilpatti',
+    h1Suffix: 'Trade & Industry.',
+    intro:
+      'Vision Cloud helps manufacturers, food and confectionery brands, wholesalers, and growing businesses across Kovilpatti, Ettayapuram, and Vilathikulam build credible digital storefronts, B2B product catalogs, and enquiry-ready websites.',
+    contactServiceParam: 'E-commerce Development',
+    overviewTitle: 'Helping Industrial & Wholesale Brands Sell Beyond Local Borders',
+    overviewParagraphs: [
+      'Businesses across the Kovilpatti–Ettayapuram–Vilathikulam corridor frequently rely on strong local reputation while serving distributors and buyers across Tamil Nadu and India. A structured website or online catalog lets buyers inspect product specifications, pack sizes, and wholesale contact details anytime.',
+      'Vision Cloud builds lightweight, maintainable websites, e-commerce storefronts, and custom order-enquiry tools directly tailored to your product range and sales process—with direct engineering communication and zero bloated agency overhead.'
+    ],
+    offeringsTitle: 'Solutions Built for Kovilpatti Businesses',
+    offerings: [
+      {
+        title: 'B2B Product Catalogs & Company Sites',
+        description:
+          'Clear specification pages, category filters, downloadable details, and wholesale enquiry forms built to turn buyer visits into direct conversations.'
+      },
+      {
+        title: 'Direct-to-Consumer E-commerce Stores',
+        description:
+          'Responsive online storefronts for specialty food, retail, and packaged goods brands with straightforward checkout and inventory management.'
+      },
+      {
+        title: 'Order & Distributor Management Portals',
+        description:
+          'Custom web tools to track repeat distributor orders, stock availability, and customer records cleanly.'
+      },
+      {
+        title: 'Speed, Security & Search Readiness',
+        description:
+          'Optimized images, clean URL structures, HTTPS security headers, and structured data aligned with visible catalog content.'
+      }
+    ],
+    whoItHelpsTitle: 'Industries We Support in This Corridor',
+    whoItHelps: [
+      'Confectionery, food-processing, and packaged goods brands in Kovilpatti',
+      'Manufacturing, textile, and wholesale distributors across northern Thoothukudi district',
+      'Retailers and traders in Ettayapuram and Vilathikulam expanding online',
+      'Transport and supply businesses coordinating enquiries digitally'
+    ],
+    technologies: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+    faqs: [
+      {
+        question: 'Who develops e-commerce websites near Kovilpatti?',
+        answer:
+          'Vision Cloud develops custom e-commerce websites, B2B product catalogs, and mobile-first online stores for businesses in Kovilpatti, Ettayapuram, Vilathikulam, and across Tamil Nadu.'
+      },
+      {
+        question: 'Can wholesalers start with a product catalog before adding online payments?',
+        answer:
+          'Yes. Many wholesale and trade businesses start with a structured product catalog featuring WhatsApp and email quote enquiries, then expand to full online checkout when ready.'
+      },
+      {
+        question: 'How is project communication handled for Kovilpatti clients?',
+        answer:
+          'We work directly with stakeholders via phone (+91 90872 40937), WhatsApp, video calls, and email, sharing staging links at each milestone for transparent review.'
+      }
+    ],
+    relatedSlugs: [
+      'ecommerce-development-thoothukudi',
+      'software-development-thoothukudi',
+      'software-development-tirunelveli'
+    ]
+  },
+  {
+    slug: 'website-development-sathankulam',
+    path: '/website-development-sathankulam',
+    areaServedLabel: 'Sathankulam',
+    nearbyAreas: ['Nazareth', 'Srivaikuntam', 'Tiruchendur', 'Thoothukudi'],
+    metaTitle: 'Website Development Near Sathankulam & Srivaikuntam | Vision Cloud',
+    metaDescription:
+      'Professional business websites for Sathankulam, Nazareth, and Srivaikuntam. Mobile-first sites for schools, clinics, local shops, and service businesses by Vision Cloud.',
+    serviceType: 'Website Development',
+    badge: 'WEBSITE DEVELOPMENT · SATHANKULAM, NAZARETH & SRIVAIKUNTAM',
+    h1Prefix: 'Professional Websites for',
+    h1Highlight: 'Sathankulam',
+    h1Suffix: ', Nazareth & Srivaikuntam.',
+    intro:
+      'Small businesses, educational institutions, clinics, and service providers across Sathankulam, Nazareth, and Srivaikuntam deserve clean, trustworthy websites that load quickly on mobile devices and make contacting your team effortless.',
+    contactServiceParam: 'Website Design and Development',
+    overviewTitle: 'Simple, Dependable Digital Presence Without Technical Headaches',
+    overviewParagraphs: [
+      'Getting a professional website shouldn’t require managing confusing technical jargon or unreliable freelance handoffs. Vision Cloud guides business owners and institutional leaders step by step—from planning clear page structure to writing practical service sections, mobile testing, and going live.',
+      'We serve Sathankulam, Nazareth, and Srivaikuntam remotely as an independent digital engineering studio anchored in the Thoothukudi district, delivering reliable websites that represent your organization accurately on Google Search and smartphones.'
+    ],
+    offeringsTitle: 'Practical Websites for Inland Towns',
+    offerings: [
+      {
+        title: 'Small Business & Service Websites',
+        description:
+          'Focused multi-page websites highlighting your services, photos, opening details, and direct phone, WhatsApp, and email contact options.'
+      },
+      {
+        title: 'Educational & Institutional Portals',
+        description:
+          'Clear, accessible sites for schools, colleges, coaching centers, and community organizations sharing programs, notices, and admission enquiries.'
+      },
+      {
+        title: 'Healthcare & Clinic Information Sites',
+        description:
+          'Clean mobile-friendly sites helping patients quickly find services, consultation timings, and contact details.'
+      },
+      {
+        title: 'Ongoing Updates & Maintenance Support',
+        description:
+          'Optional post-launch support for content updates, security patches, hosting checks, and performance improvements.'
+      }
+    ],
+    whoItHelpsTitle: 'Organizations We Help Go Online',
+    whoItHelps: [
+      'Local shops, contractors, and service businesses in Sathankulam',
+      'Schools, colleges, and community institutions around Nazareth and Srivaikuntam',
+      'Clinics, pharmacies, and independent practitioners',
+      'Growing family businesses establishing their first official website'
+    ],
+    technologies: ['React', 'TypeScript', 'Vite', 'Semantic HTML', 'Mobile-First CSS', 'HTTPS'],
+    faqs: [
+      {
+        question: 'Can I hire a website developer near Sathankulam?',
+        answer:
+          'Yes. Vision Cloud works directly with businesses and institutions in Sathankulam, Nazareth, and Srivaikuntam to plan, design, build, and launch mobile-first websites with direct phone and WhatsApp support.'
+      },
+      {
+        question: 'How can a small business get a professional website started?',
+        answer:
+          'Begin by sharing your business name, services, photos if available, and contact details via WhatsApp (+91 90872 40937) or our Contact page. We propose a clear page plan, design preview, and milestone schedule before development begins.'
+      },
+      {
+        question: 'What is the difference between a custom website and a template website?',
+        answer:
+          'A template website reuses a fixed generic layout that often includes unnecessary code and limits customization. A custom website is structured specifically around your brand, content, mobile speed, and SEO goals, making it easier to scale as your business grows.'
+      }
+    ],
+    relatedSlugs: [
+      'website-development-thoothukudi',
+      'website-development-tiruchendur',
+      'digital-solutions-thoothukudi'
+    ]
+  },
+  {
+    slug: 'software-development-tirunelveli',
+    path: '/software-development-tirunelveli',
+    areaServedLabel: 'Tirunelveli',
+    nearbyAreas: ['Palayamkottai', 'Tenkasi', 'Srivaikuntam', 'Thoothukudi'],
+    metaTitle: 'Software & App Development in Tirunelveli | Vision Cloud',
+    metaDescription:
+      'Custom software development, web applications, and mobile apps for businesses in Tirunelveli, Palayamkottai, and Tenkasi. Independent engineering by Vision Cloud.',
+    serviceType: 'Custom Software Development',
+    badge: 'SOFTWARE & APPS · TIRUNELVELI, PALAYAMKOTTAI & TENKASI',
+    h1Prefix: 'Custom Software & App Development for',
+    h1Highlight: 'Tirunelveli',
+    h1Suffix: '& Southern Tamil Nadu.',
+    intro:
+      'For growing enterprises, institutions, healthcare groups, and startups across Tirunelveli, Palayamkottai, and Tenkasi, Vision Cloud delivers custom software systems, scalable web applications, and cross-platform mobile apps engineered for long-term reliability.',
+    contactServiceParam: 'Custom Software Engineering',
+    overviewTitle: 'Regional Engineering Partner for Complex Digital Workflows',
+    overviewParagraphs: [
+      'Many organizations in Tirunelveli, Palayamkottai, and Tenkasi outgrow off-the-shelf software as customer volumes, branch coordination, and reporting requirements expand. Vision Cloud designs type-safe backend systems, role-based dashboards, and mobile companion apps built around your actual operational rules.',
+      'Working directly with senior architects rather than layered sales teams gives regional businesses clear scope briefs, clean database design, full source-code ownership upon handover, and dependable milestone delivery.'
+    ],
+    offeringsTitle: 'Software & Platform Capabilities',
+    offerings: [
+      {
+        title: 'Custom Enterprise & Operational Software',
+        description:
+          'Internal workflow systems, billing/inventory dashboards, staff coordination panels, and reporting platforms built with ACID-compliant relational databases.'
+      },
+      {
+        title: 'Cross-Platform Mobile Apps (iOS & Android)',
+        description:
+          'React Native and Expo mobile applications for customers, field staff, delivery teams, and service scheduling with secure API synchronization.'
+      },
+      {
+        title: 'Web Applications & Client Portals',
+        description:
+          'High-speed React and TypeScript portals featuring granular role-based access control, automated notifications, and clean responsive design.'
+      },
+      {
+        title: 'Cloud Infrastructure & Technical Audits',
+        description:
+          'Dockerized deployments, CI/CD release pipelines, uptime monitoring, and independent reviews of existing codebases and performance bottlenecks.'
+      }
+    ],
+    whoItHelpsTitle: 'Regional Markets We Serve',
+    whoItHelps: [
+      'Growing businesses and distributors in Tirunelveli and Palayamkottai',
+      'Healthcare, education, and service organizations automating manual workflows',
+      'Logistics, booking, and hospitality operators across Tenkasi and southern Tamil Nadu',
+      'Founders building new SaaS or mobile-first digital products'
+    ],
+    technologies: ['TypeScript', 'React', 'React Native', 'Node.js', 'Go', 'PostgreSQL', 'Docker'],
+    faqs: [
+      {
+        question: 'Which company provides mobile app development in southern Tamil Nadu?',
+        answer:
+          'Vision Cloud is an independent digital engineering brand serving Thoothukudi, Tirunelveli, Palayamkottai, Tenkasi, and across Tamil Nadu with custom cross-platform mobile applications for Android and iOS alongside backend APIs and web dashboards.'
+      },
+      {
+        question: 'Can Vision Cloud integrate new software with our existing databases or tools?',
+        answer:
+          'Yes. During discovery we assess your current data sources, APIs, or spreadsheets and design clean integration or phased migration plans.'
+      },
+      {
+        question: 'How does Vision Cloud price custom software projects?',
+        answer:
+          'Pricing depends on verified feature scope, integrations, security requirements, and testing criteria. After an initial discovery discussion, we provide a transparent, itemized milestone proposal rather than vague flat estimates.'
+      }
+    ],
+    relatedSlugs: [
+      'software-development-thoothukudi',
+      'app-development-thoothukudi',
+      'website-development-kovilpatti'
     ]
   }
 ];

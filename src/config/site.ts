@@ -51,18 +51,22 @@ export function buildOrganizationSchema() {
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE_E164,
     areaServed: [
-      {
-        '@type': 'City',
-        name: PRIMARY_CITY
-      },
-      {
-        '@type': 'State',
-        name: PRIMARY_REGION
-      },
-      {
-        '@type': 'Country',
-        name: PRIMARY_COUNTRY
-      }
+      { '@type': 'City', name: 'Thoothukudi', alternateName: 'Tuticorin' },
+      { '@type': 'City', name: 'Tiruchendur' },
+      { '@type': 'City', name: 'Kovilpatti' },
+      { '@type': 'City', name: 'Sathankulam' },
+      { '@type': 'City', name: 'Srivaikuntam' },
+      { '@type': 'City', name: 'Kayalpattinam' },
+      { '@type': 'City', name: 'Arumuganeri' },
+      { '@type': 'City', name: 'Nazareth' },
+      { '@type': 'City', name: 'Ettayapuram' },
+      { '@type': 'City', name: 'Vilathikulam' },
+      { '@type': 'City', name: 'Ottapidaram' },
+      { '@type': 'City', name: 'Tirunelveli' },
+      { '@type': 'City', name: 'Palayamkottai' },
+      { '@type': 'City', name: 'Tenkasi' },
+      { '@type': 'State', name: PRIMARY_REGION },
+      { '@type': 'Country', name: PRIMARY_COUNTRY }
     ],
     contactPoint: [
       {
@@ -98,6 +102,29 @@ export function buildWebsiteSchema() {
     description: SITE_DESCRIPTION,
     inLanguage: 'en-IN',
     publisher: {
+      '@id': ORGANIZATION_ID
+    }
+  };
+}
+
+export interface PersonSchemaInput {
+  name: string;
+  jobTitle: string;
+  description: string;
+  path: string;
+  knowsAbout: string[];
+}
+
+export function buildPersonSchema(input: PersonSchemaInput) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: input.name,
+    jobTitle: input.jobTitle,
+    description: input.description,
+    url: buildCanonicalUrl(input.path),
+    knowsAbout: input.knowsAbout,
+    worksFor: {
       '@id': ORGANIZATION_ID
     }
   };

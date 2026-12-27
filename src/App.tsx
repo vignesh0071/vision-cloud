@@ -90,6 +90,22 @@ export function AppContent() {
             path="/digital-solutions-thoothukudi"
             element={<LocalServicePage slug="digital-solutions-thoothukudi" />}
           />
+          <Route
+            path="/website-development-tiruchendur"
+            element={<LocalServicePage slug="website-development-tiruchendur" />}
+          />
+          <Route
+            path="/website-development-kovilpatti"
+            element={<LocalServicePage slug="website-development-kovilpatti" />}
+          />
+          <Route
+            path="/website-development-sathankulam"
+            element={<LocalServicePage slug="website-development-sathankulam" />}
+          />
+          <Route
+            path="/software-development-tirunelveli"
+            element={<LocalServicePage slug="software-development-tirunelveli" />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

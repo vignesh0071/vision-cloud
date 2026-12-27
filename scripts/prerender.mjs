@@ -271,6 +271,114 @@ const routes = [
     ]
   },
   {
+    path: '/website-development-tiruchendur',
+    areaServed: 'Tiruchendur',
+    title: 'Website Development Near Tiruchendur | Vision Cloud',
+    description:
+      'Mobile-first website development for businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor. Fast websites, booking portals, and online enquiries by Vision Cloud.',
+    h1: 'Website Development for Tiruchendur & Coastal Businesses.',
+    body: 'Vision Cloud supports hotels, lodges, retail shops, travel operators, and local service businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor with fast, mobile-first websites.',
+    serviceType: 'Website Development',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: 'Website Development in Tiruchendur', path: '/website-development-tiruchendur' }
+    ],
+    faqs: [
+      {
+        question: 'Which company develops professional business websites near Tiruchendur?',
+        answer:
+          'Vision Cloud is an independent digital engineering brand in the Thoothukudi region that designs and develops responsive business websites, hospitality portals, and enquiry-focused web platforms for clients in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor.'
+      },
+      {
+        question: 'Does Vision Cloud have a branch office in Tiruchendur?',
+        answer:
+          'No. Vision Cloud operates as an independent engineering studio serving Thoothukudi district remotely and through direct project consultations by phone (+91 90872 40937), WhatsApp, and email.'
+      }
+    ]
+  },
+  {
+    path: '/website-development-kovilpatti',
+    areaServed: 'Kovilpatti',
+    title: 'Website & E-commerce Development Near Kovilpatti | Vision Cloud',
+    description:
+      'Business websites, B2B product catalogs, and e-commerce development for Kovilpatti, Ettayapuram, and Vilathikulam manufacturers, wholesalers, and traders.',
+    h1: 'Websites & Online Catalogs for Kovilpatti Trade & Industry.',
+    body: 'Vision Cloud helps manufacturers, food and confectionery brands, wholesalers, and growing businesses across Kovilpatti, Ettayapuram, and Vilathikulam build credible digital storefronts and B2B product catalogs.',
+    serviceType: 'Website Development',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: 'Website Development in Kovilpatti', path: '/website-development-kovilpatti' }
+    ],
+    faqs: [
+      {
+        question: 'Who develops e-commerce websites near Kovilpatti?',
+        answer:
+          'Vision Cloud develops custom e-commerce websites, B2B product catalogs, and mobile-first online stores for businesses in Kovilpatti, Ettayapuram, Vilathikulam, and across Tamil Nadu.'
+      },
+      {
+        question: 'Can wholesalers start with a product catalog before adding online payments?',
+        answer:
+          'Yes. Many wholesale and trade businesses start with a structured product catalog featuring WhatsApp and email quote enquiries, then expand to full online checkout when ready.'
+      }
+    ]
+  },
+  {
+    path: '/website-development-sathankulam',
+    areaServed: 'Sathankulam',
+    title: 'Website Development Near Sathankulam & Srivaikuntam | Vision Cloud',
+    description:
+      'Professional business websites for Sathankulam, Nazareth, and Srivaikuntam. Mobile-first sites for schools, clinics, local shops, and service businesses by Vision Cloud.',
+    h1: 'Professional Websites for Sathankulam, Nazareth & Srivaikuntam.',
+    body: 'Vision Cloud builds clean, mobile-first websites for small businesses, schools, clinics, and service providers across Sathankulam, Nazareth, and Srivaikuntam.',
+    serviceType: 'Website Development',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: 'Website Development in Sathankulam', path: '/website-development-sathankulam' }
+    ],
+    faqs: [
+      {
+        question: 'Can I hire a website developer near Sathankulam?',
+        answer:
+          'Yes. Vision Cloud works directly with businesses and institutions in Sathankulam, Nazareth, and Srivaikuntam to plan, design, build, and launch mobile-first websites with direct phone and WhatsApp support.'
+      },
+      {
+        question: 'What is the difference between a custom website and a template website?',
+        answer:
+          'A template website reuses a fixed generic layout that often includes unnecessary code and limits customization. A custom website is structured specifically around your brand, content, mobile speed, and SEO goals.'
+      }
+    ]
+  },
+  {
+    path: '/software-development-tirunelveli',
+    areaServed: 'Tirunelveli',
+    title: 'Software & App Development in Tirunelveli | Vision Cloud',
+    description:
+      'Custom software development, web applications, and mobile apps for businesses in Tirunelveli, Palayamkottai, and Tenkasi. Independent engineering by Vision Cloud.',
+    h1: 'Custom Software & App Development for Tirunelveli & Southern Tamil Nadu.',
+    body: 'For growing enterprises, institutions, healthcare groups, and startups across Tirunelveli, Palayamkottai, and Tenkasi, Vision Cloud delivers custom software systems, web applications, and cross-platform mobile apps.',
+    serviceType: 'Custom Software Development',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Services', path: '/services' },
+      { name: 'Custom Software Development in Tirunelveli', path: '/software-development-tirunelveli' }
+    ],
+    faqs: [
+      {
+        question: 'Which company provides mobile app development in southern Tamil Nadu?',
+        answer:
+          'Vision Cloud is an independent digital engineering brand serving Thoothukudi, Tirunelveli, Palayamkottai, Tenkasi, and across Tamil Nadu with custom cross-platform mobile applications for Android and iOS alongside backend APIs and web dashboards.'
+      },
+      {
+        question: 'How does Vision Cloud price custom software projects?',
+        answer:
+          'Pricing depends on verified feature scope, integrations, security requirements, and testing criteria. After an initial discovery discussion, we provide a transparent, itemized milestone proposal.'
+      }
+    ]
+  },
+  {
     path: '/about',
     title: 'About Vision Cloud | Independent Digital Engineering',
     description:
@@ -464,13 +572,15 @@ for (const route of routes) {
     schemas.push({ id: 'breadcrumb', data: buildBreadcrumbSchema(route.breadcrumbs) });
   }
   if (route.serviceType) {
+    const area = route.areaServed || 'Thoothukudi';
     schemas.push({
       id: `service-${route.path.slice(1)}`,
       data: buildServiceSchema(
-        `${route.serviceType} in Thoothukudi`,
+        `${route.serviceType} in ${area}`,
         route.serviceType,
         route.description,
-        route.path
+        route.path,
+        area
       )
     });
   }

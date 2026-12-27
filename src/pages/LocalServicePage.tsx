@@ -31,6 +31,7 @@ export const LocalServicePage: React.FC<LocalServicePageProps> = ({ slug }) => {
     canonicalPath: data.path
   });
 
+  const areaLabel = data.areaServedLabel || 'Thoothukudi';
   const relatedPages = data.relatedSlugs
     .map((relSlug) => localServicesData.find((item) => item.slug === relSlug))
     .filter((item): item is LocalServicePageData => Boolean(item));
@@ -40,11 +41,11 @@ export const LocalServicePage: React.FC<LocalServicePageProps> = ({ slug }) => {
       <StructuredData
         id={`service-${data.slug}`}
         data={buildServiceSchema({
-          name: `${data.serviceType} in Thoothukudi`,
+          name: `${data.serviceType} in ${areaLabel}`,
           description: data.metaDescription,
           path: data.path,
           serviceType: data.serviceType,
-          areaServed: 'Thoothukudi'
+          areaServed: areaLabel
         })}
       />
       <StructuredData id={`faq-${data.slug}`} data={buildFAQSchema(data.faqs)} />
@@ -58,7 +59,7 @@ export const LocalServicePage: React.FC<LocalServicePageProps> = ({ slug }) => {
           <Breadcrumbs
             items={[
               { label: 'Services', path: '/services' },
-              { label: `${data.serviceType} in Thoothukudi` }
+              { label: `${data.serviceType} in ${areaLabel}` }
             ]}
           />
           <Reveal>
@@ -313,8 +314,33 @@ export const LocalServicePage: React.FC<LocalServicePageProps> = ({ slug }) => {
       <section className="section-pad--compact bg-ivory">
         <Container>
           <Reveal>
+            {data.nearbyAreas && data.nearbyAreas.length > 0 && (
+              <div style={{ marginBottom: '2rem', paddingBottom: '1.5rem', borderBottom: '1px solid var(--border-subtle)' }}>
+                <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: 'var(--color-terracotta-dark)', letterSpacing: '0.06em', display: 'block', marginBottom: '0.6rem' }}>
+                  NEARBY AREAS SERVED REMOTELY
+                </span>
+                <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+                  {data.nearbyAreas.map((area) => (
+                    <span
+                      key={area}
+                      style={{
+                        fontSize: '0.8rem',
+                        fontFamily: 'var(--font-mono)',
+                        padding: '0.28rem 0.65rem',
+                        borderRadius: 'var(--radius-xs)',
+                        backgroundColor: 'var(--bg-surface)',
+                        border: '1px solid var(--border-default)',
+                        color: 'var(--color-mocha)'
+                      }}
+                    >
+                      {area}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
             <h2 className="heading-md" style={{ marginBottom: '1.25rem', color: 'var(--color-mocha)' }}>
-              Explore Related Services in Thoothukudi
+              Explore Related Services
             </h2>
             <div className="grid-3" style={{ gap: '1.25rem' }}>
               {relatedPages.map((rel) => (

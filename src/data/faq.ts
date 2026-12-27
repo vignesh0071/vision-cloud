@@ -50,6 +50,60 @@ export const faqData: FAQItem[] = [
     question: 'Does Vision Cloud provide ongoing technical support?',
     answer: 'Yes. After launch, Vision Cloud offers ongoing technical support and maintenance arrangements covering bug fixes, dependency and security updates, performance monitoring, and iterative feature enhancements based on agreed scope.'
   },
+  {
+    id: 'faq-aeo-who-thoothukudi-web',
+    category: 'General',
+    question: 'Who provides website development services in Thoothukudi?',
+    answer: 'Vision Cloud is an independent digital engineering brand serving Thoothukudi (Tuticorin), Tamil Nadu that designs and develops responsive business websites, service portals, e-commerce storefronts, and custom web applications.'
+  },
+  {
+    id: 'faq-aeo-tiruchendur-web',
+    category: 'General',
+    question: 'Which company develops professional business websites near Tiruchendur?',
+    answer: 'Vision Cloud builds mobile-first business websites, hospitality and lodge enquiry portals, and retail sites for organizations in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor, collaborating directly by phone, WhatsApp, and email.'
+  },
+  {
+    id: 'faq-aeo-where-custom-software',
+    category: 'Engineering',
+    question: 'Where can I get custom software developed in Thoothukudi?',
+    answer: 'Businesses in Thoothukudi and nearby towns can engage Vision Cloud for custom software development, including internal operational dashboards, booking and dispatch systems, ERP-style workflows, and secure REST or GraphQL APIs.'
+  },
+  {
+    id: 'faq-aeo-kovilpatti-ecommerce',
+    category: 'Engineering',
+    question: 'Who develops e-commerce websites near Kovilpatti?',
+    answer: 'Vision Cloud develops custom e-commerce websites, B2B product catalogs, and online ordering portals for manufacturers, food brands, wholesalers, and retailers in Kovilpatti, Ettayapuram, and Vilathikulam.'
+  },
+  {
+    id: 'faq-aeo-sathankulam-web',
+    category: 'General',
+    question: 'Can I hire a website developer near Sathankulam?',
+    answer: 'Yes. Vision Cloud works remotely with small businesses, schools, clinics, and service providers across Sathankulam, Nazareth, and Srivaikuntam to plan, design, build, and launch mobile-friendly websites.'
+  },
+  {
+    id: 'faq-aeo-south-tn-mobile',
+    category: 'Engineering',
+    question: 'Which company provides mobile app development in southern Tamil Nadu?',
+    answer: 'Vision Cloud develops cross-platform iOS and Android mobile applications using React Native and Expo for businesses across Thoothukudi, Tirunelveli, Palayamkottai, Tenkasi, and southern Tamil Nadu.'
+  },
+  {
+    id: 'faq-aeo-small-business-website',
+    category: 'Timeline',
+    question: 'How can a small business get a professional website?',
+    answer: 'Start by listing your business name, key services, target location, and contact details, then reach out via WhatsApp (+91 90872 40937), email (ind.visioncloud@gmail.com), or our Contact page. We plan the structure, build a responsive mobile-first design, test speed and SEO fundamentals, and deploy it live.'
+  },
+  {
+    id: 'faq-aeo-general-cost',
+    category: 'Scope & Pricing',
+    question: 'How much does website development generally cost?',
+    answer: 'Website development cost depends on the number of pages, custom design complexity, features such as booking or e-commerce checkout, third-party integrations, and content needs. Rather than publishing a generic flat price that ignores your scope, Vision Cloud provides a clear itemized milestone proposal after reviewing your requirements.'
+  },
+  {
+    id: 'faq-aeo-custom-vs-template',
+    category: 'General',
+    question: 'What is the difference between a custom website and a template website?',
+    answer: 'A template website reuses a fixed, generic layout that often carries unnecessary scripts and limits customization. A custom website is engineered specifically around your brand identity, content structure, mobile performance, accessibility, and SEO requirements, making it faster, clearer for visitors, and easier to scale over time.'
+  },
 
   // Detailed Engineering & Delivery Questions
   {
