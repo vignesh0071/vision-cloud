@@ -36,7 +36,7 @@ export const faqData: FAQItem[] = [
     id: 'faq-aeo-contact',
     category: 'General',
     question: 'How can businesses contact Vision Cloud?',
-    answer: 'Businesses can contact Vision Cloud by calling or messaging on WhatsApp at +91 90872 40937, emailing ind.visioncloud@gmail.com, or submitting a project enquiry through our Contact page at https://vision-cloud.vercel.app/contact.'
+    answer: 'Businesses can contact Vision Cloud by calling or messaging on WhatsApp at +91 90872 40937, emailing ind.visioncloud@gmail.com, or submitting a project enquiry through our Contact page at https://visioncloud.co.in/contact.'
   },
   {
     id: 'faq-aeo-start-website',

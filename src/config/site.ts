@@ -2,7 +2,7 @@
  * Centralized Vision Cloud site, brand, and SEO identity configuration.
  * Only verified business details are included — no fabricated address, ratings, or credentials.
  */
-export const SITE_URL = 'https://vision-cloud.vercel.app';
+export const SITE_URL = 'https://visioncloud.co.in';
 export const SITE_NAME = 'VISION CLOUD';
 export const SITE_NAME_TITLE = 'Vision Cloud';
 export const SITE_TAGLINE = 'Independent Digital Engineering';

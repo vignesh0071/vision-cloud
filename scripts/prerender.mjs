@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
-const SITE_URL = 'https://vision-cloud.vercel.app';
+const SITE_URL = 'https://visioncloud.co.in';
 const ORG_ID = `${SITE_URL}/#organization`;
 const template = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf-8');
 
@@ -113,7 +113,7 @@ const coreFaqs = [
   {
     question: 'How can businesses contact Vision Cloud?',
     answer:
-      'Businesses can contact Vision Cloud by calling or messaging on WhatsApp at +91 90872 40937, emailing ind.visioncloud@gmail.com, or submitting a project enquiry through our Contact page at https://vision-cloud.vercel.app/contact.'
+      'Businesses can contact Vision Cloud by calling or messaging on WhatsApp at +91 90872 40937, emailing ind.visioncloud@gmail.com, or submitting a project enquiry through our Contact page at https://visioncloud.co.in/contact.'
   },
   {
     question: 'What is the process for starting a website development project?',

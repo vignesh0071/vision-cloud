@@ -1,4 +1,28 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.visioncloud.co.in"
+        }
+      ],
+      "destination": "https://visioncloud.co.in/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "vision-cloud.vercel.app"
+        }
+      ],
+      "destination": "https://visioncloud.co.in/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|images/|videos/|favicon|apple-touch-icon|icons\\.svg|robots\\.txt|sitemap\\.xml).*)",
