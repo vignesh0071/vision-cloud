@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Code2,
   Globe,
@@ -19,6 +19,7 @@ import { Button } from '../components/common/Button';
 import { Breadcrumbs } from '../components/layout/Breadcrumbs';
 import { Reveal } from '../components/animation/Reveal';
 import { servicesData } from '../data/services';
+import { localServicesData } from '../data/localServices';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -34,8 +35,8 @@ const serviceIcons: Record<string, React.ReactNode> = {
 
 export const Services: React.FC = () => {
   useDocumentTitle(
-    'Engineering Services | Vision Cloud',
-    'Comprehensive software development services: Custom Software, Web Applications, Mobile Engineering, Cloud Solutions, UI/UX, AI, and Technical Consulting.'
+    'Engineering & Software Services in Thoothukudi | Vision Cloud',
+    'Software development, website development, mobile apps, e-commerce platforms, cloud solutions, UI/UX design, and technical consulting in Thoothukudi, Tamil Nadu.'
   );
 
   const location = useLocation();
@@ -215,6 +216,56 @@ export const Services: React.FC = () => {
               );
             })}
           </div>
+        </Container>
+      </section>
+
+      {/* Dedicated Thoothukudi Service Pages */}
+      <section className="section-pad--compact bg-ivory">
+        <Container>
+          <Reveal>
+            <div style={{ marginBottom: '1.75rem', maxWidth: '720px' }}>
+              <Badge variant="default" style={{ marginBottom: '0.75rem' }}>
+                THOOTHUKUDI · TAMIL NADU
+              </Badge>
+              <h2 className="heading-lg" style={{ marginBottom: '0.5rem', color: 'var(--color-mocha)' }}>
+                Focused Service Guides for Thoothukudi Businesses
+              </h2>
+              <p style={{ fontSize: '0.98rem', color: 'var(--color-graphite)', margin: 0 }}>
+                Explore detailed information on how Vision Cloud supports local businesses and organizations across Thoothukudi and Tamil Nadu.
+              </p>
+            </div>
+            <div className="grid-3" style={{ gap: '1.25rem' }}>
+              {localServicesData.map((item) => (
+                <Link
+                  key={item.slug}
+                  to={item.path}
+                  className="editorial-card"
+                  style={{ textDecoration: 'none', color: 'inherit', height: '100%' }}
+                >
+                  <h3 className="heading-sm" style={{ marginBottom: '0.4rem', color: 'var(--color-mocha)' }}>
+                    {item.serviceType}
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', lineHeight: '1.55', color: 'var(--color-graphite)', marginBottom: '1rem' }}>
+                    {item.metaDescription}
+                  </p>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      fontSize: '0.85rem',
+                      fontWeight: 600,
+                      color: 'var(--color-terracotta-dark)',
+                      marginTop: 'auto'
+                    }}
+                  >
+                    <span>Explore {item.serviceType}</span>
+                    <ArrowRight size={13} />
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </Reveal>
         </Container>
       </section>
 

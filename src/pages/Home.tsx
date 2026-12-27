@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowDown,
@@ -47,9 +47,10 @@ const iconMap: Record<string, React.ReactNode> = {
 };
 
 export const Home: React.FC = () => {
+  const navigate = useNavigate();
   useDocumentTitle(
-    'Vision Cloud | Engineering Digital Experiences That Move Business Forward',
-    'Vision Cloud designs and builds reliable software, intelligent digital products, and scalable technology solutions for businesses ready to grow.'
+    'Vision Cloud | Software & Website Development in Thoothukudi',
+    'Vision Cloud is an independent digital engineering brand in Thoothukudi, Tamil Nadu building custom software, business websites, mobile apps, e-commerce platforms, and cloud solutions.'
   );
 
   const [activeProjectModal, setActiveProjectModal] = useState<ProjectItem | null>(null);
@@ -67,7 +68,8 @@ export const Home: React.FC = () => {
       {/* SECTION A: CINEMATIC HERO */}
       <section className="hero-viewport">
         <CinematicVideoBackground
-          videoSrc="/videos/hero-background.mp4.mp4"
+          videoSrc="/videos/vision-hero-loop.mp4"
+          mobileVideoSrc="/videos/vision-hero-loop-mobile.mp4"
           posterSrc="/images/hero-background-poster.jpg"
           posterWebp="/images/hero-background-poster.webp"
           overlayOpacity={0.52}
@@ -197,12 +199,17 @@ export const Home: React.FC = () => {
                   boxShadow: 'var(--shadow-md)'
                 }}
               >
-                <img
-                  src="/images/vision-hero-mocha.jpg"
-                  alt="Vision Cloud Modern Engineering Studio"
-                  loading="lazy"
-                  style={{ width: '100%', height: '420px', objectFit: 'cover' }}
-                />
+                <picture>
+                  <source srcSet="/images/vision-hero-mocha.webp" type="image/webp" />
+                  <img
+                    src="/images/vision-hero-mocha.jpg"
+                    alt="Vision Cloud Modern Engineering Studio"
+                    loading="lazy"
+                    width="800"
+                    height="420"
+                    style={{ width: '100%', height: '420px', objectFit: 'cover' }}
+                  />
+                </picture>
                 <div
                   style={{
                     position: 'absolute',
@@ -691,7 +698,7 @@ export const Home: React.FC = () => {
         project={activeProjectModal}
         onClose={() => setActiveProjectModal(null)}
         onInquire={(projName) => {
-          window.location.href = `/contact?project=${encodeURIComponent(projName)}`;
+          navigate(`/contact?project=${encodeURIComponent(projName)}`);
         }}
       />
     </div>

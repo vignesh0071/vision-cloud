@@ -8,11 +8,13 @@ import { Reveal } from '../components/animation/Reveal';
 import { faqData } from '../data/faq';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { getGeneralWhatsAppUrl } from '../config/contact';
+import { StructuredData } from '../components/seo/StructuredData';
+import { buildFAQSchema } from '../config/site';
 
 export const FAQ: React.FC = () => {
   useDocumentTitle(
     'Frequently Asked Questions | Vision Cloud',
-    'Find answers to common questions about Vision Cloud’s software development process, tech selection, milestone pricing, timelines, security, and maintenance.'
+    'Answers to common questions about Vision Cloud’s website development, custom software, mobile apps, e-commerce, Thoothukudi service coverage, contact details, and ongoing support.'
   );
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -46,6 +48,7 @@ export const FAQ: React.FC = () => {
 
   return (
     <div className="page-faq">
+      <StructuredData id="faq-page" data={buildFAQSchema(faqData)} />
       {/* Hero Header */}
       <section className="section-pad--compact bg-ivory" style={{ paddingTop: 'calc(var(--header-height) + 2rem)' }}>
         <Container>

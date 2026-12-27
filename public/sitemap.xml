@@ -1,62 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://visioncloud.dev/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/about</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://visioncloud.dev/team</loc>
-    <lastmod>2026-11-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://visioncloud.dev/services</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/services</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/products</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/website-development-thoothukudi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/software-development-thoothukudi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/app-development-thoothukudi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/ecommerce-development-thoothukudi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/digital-solutions-thoothukudi</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/about</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/team</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/team/kesevean-m</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/team/keerthi-kannan-s</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/team/vignesh-v</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/team/govindha-rajan-k</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vision-cloud.vercel.app/products</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/projects</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/projects</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/process</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/process</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/innovation-lab</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/innovation-lab</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/faq</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/faq</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://visioncloud.dev/contact</loc>
-    <lastmod>2026-11-03</lastmod>
+    <loc>https://vision-cloud.vercel.app/contact</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>

@@ -75,7 +75,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
             </p>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--color-terracotta-soft)' }}>
               <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#2ECC71', display: 'inline-block' }} />
-              <span>Independent Engineering Studio · Distributed Remote Practice</span>
+              <span>Independent Digital Engineering · Thoothukudi, Tamil Nadu, India</span>
             </div>
           </div>
 
@@ -83,13 +83,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           <div>
             <h4>Engineering</h4>
             <ul className="footer-links-list">
-              <li><Link to="/services#custom-software">Custom Software</Link></li>
-              <li><Link to="/services#web-development">Web Applications</Link></li>
-              <li><Link to="/services#mobile-app-development">Mobile Engineering</Link></li>
-              <li><Link to="/services#cloud-solutions">Cloud & DevOps</Link></li>
+              <li><Link to="/website-development-thoothukudi">Website Development</Link></li>
+              <li><Link to="/software-development-thoothukudi">Custom Software</Link></li>
+              <li><Link to="/app-development-thoothukudi">Mobile App Development</Link></li>
+              <li><Link to="/ecommerce-development-thoothukudi">E-commerce Development</Link></li>
+              <li><Link to="/digital-solutions-thoothukudi">Digital Solutions &amp; IT</Link></li>
+              <li><Link to="/services#cloud-solutions">Cloud &amp; DevOps</Link></li>
               <li><Link to="/services#ui-ux-engineering">UI/UX Design Systems</Link></li>
-              <li><Link to="/services#ai-intelligent-systems">AI & Automation</Link></li>
-              <li><Link to="/services#enterprise-systems">Enterprise Systems</Link></li>
             </ul>
           </div>
 

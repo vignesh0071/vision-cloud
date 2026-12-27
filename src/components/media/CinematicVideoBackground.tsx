@@ -31,18 +31,19 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
   
   const [videoReady, setVideoReady] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const [activeSrc, setActiveSrc] = useState(videoSrc);
+  const [activeSrc, setActiveSrc] = useState(() => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768 && mobileVideoSrc) {
+      return mobileVideoSrc;
+    }
+    return videoSrc;
+  });
   const prefersReducedMotion = useReducedMotion();
 
-  // Select mobile video source if on smaller viewports
+  // Keep video source synced if props change
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const isMobile = window.innerWidth < 768;
-    if (isMobile && mobileVideoSrc) {
-      setActiveSrc(mobileVideoSrc);
-    } else {
-      setActiveSrc(videoSrc);
-    }
+    setActiveSrc(isMobile && mobileVideoSrc ? mobileVideoSrc : videoSrc);
   }, [videoSrc, mobileVideoSrc]);
 
   // Video playback and intersection observer

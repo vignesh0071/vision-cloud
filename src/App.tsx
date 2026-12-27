@@ -24,6 +24,7 @@ import { Process } from './pages/Process';
 import { InnovationLab } from './pages/InnovationLab';
 import { FAQ } from './pages/FAQ';
 import { Contact } from './pages/Contact';
+import { LocalServicePage } from './pages/LocalServicePage';
 import { NotFound } from './pages/NotFound';
 
 // Scroll to top helper on route change
@@ -69,6 +70,26 @@ export function AppContent() {
           <Route path="/innovation-lab" element={<InnovationLab />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route
+            path="/website-development-thoothukudi"
+            element={<LocalServicePage slug="website-development-thoothukudi" />}
+          />
+          <Route
+            path="/software-development-thoothukudi"
+            element={<LocalServicePage slug="software-development-thoothukudi" />}
+          />
+          <Route
+            path="/app-development-thoothukudi"
+            element={<LocalServicePage slug="app-development-thoothukudi" />}
+          />
+          <Route
+            path="/ecommerce-development-thoothukudi"
+            element={<LocalServicePage slug="ecommerce-development-thoothukudi" />}
+          />
+          <Route
+            path="/digital-solutions-thoothukudi"
+            element={<LocalServicePage slug="digital-solutions-thoothukudi" />}
+          />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

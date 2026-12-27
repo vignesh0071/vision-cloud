@@ -1,19 +1,12 @@
-import { useEffect } from 'react';
+import { useSEO } from './useSEO';
 
+/**
+ * Backward-compatible wrapper around useSEO so existing pages automatically
+ * receive canonical URLs, Open Graph, Twitter/X Card, and robots metadata.
+ */
 export function useDocumentTitle(title: string, description?: string): void {
-  useEffect(() => {
-    const prevTitle = document.title;
-    document.title = title ? `${title} | Vision Cloud` : 'Vision Cloud | Engineering Digital Experiences';
-
-    if (description) {
-      const metaDesc = document.querySelector('meta[name="description"]');
-      if (metaDesc) {
-        metaDesc.setAttribute('content', description);
-      }
-    }
-
-    return () => {
-      document.title = prevTitle;
-    };
-  }, [title, description]);
+  useSEO({
+    title,
+    description
+  });
 }

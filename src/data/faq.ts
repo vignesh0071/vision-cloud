@@ -1,6 +1,57 @@
 import type { FAQItem } from '../types';
 
 export const faqData: FAQItem[] = [
+  // Core AEO / Local Search Questions
+  {
+    id: 'faq-aeo-services',
+    category: 'General',
+    question: 'What services does Vision Cloud provide?',
+    answer: 'Vision Cloud provides custom software development, business website design and development, web application engineering, cross-platform mobile application development (iOS and Android), e-commerce website development, UI/UX design systems, cloud deployment and infrastructure, AI workflow integrations, and technical consulting.'
+  },
+  {
+    id: 'faq-aeo-thoothukudi-websites',
+    category: 'General',
+    question: 'Does Vision Cloud develop websites in Thoothukudi?',
+    answer: 'Yes. Vision Cloud serves businesses and organizations in Thoothukudi, across Tamil Nadu, and remotely throughout India, designing and developing responsive business websites, service portals, and custom web applications tailored to each organization’s goals.'
+  },
+  {
+    id: 'faq-aeo-custom-software',
+    category: 'Engineering',
+    question: 'Does Vision Cloud build custom business software?',
+    answer: 'Yes. We engineer custom business software, internal operational tools, booking and logistics systems, ERP-style dashboards, and API-driven backend platforms built around your specific workflows and data requirements.'
+  },
+  {
+    id: 'faq-aeo-mobile-apps',
+    category: 'Engineering',
+    question: 'Can Vision Cloud develop mobile applications?',
+    answer: 'Yes. Vision Cloud develops cross-platform mobile applications for both iOS and Android using modern frameworks such as React Native and Expo, including offline-capable workflows, push notifications, and secure API integration.'
+  },
+  {
+    id: 'faq-aeo-ecommerce',
+    category: 'Engineering',
+    question: 'Does Vision Cloud provide e-commerce website development?',
+    answer: 'Yes. We build custom e-commerce websites and online storefronts with responsive product catalogs, cart and checkout workflows, inventory management dashboards, and payment gateway integration options tailored to your business model.'
+  },
+  {
+    id: 'faq-aeo-contact',
+    category: 'General',
+    question: 'How can businesses contact Vision Cloud?',
+    answer: 'Businesses can contact Vision Cloud by calling or messaging on WhatsApp at +91 90872 40937, emailing ind.visioncloud@gmail.com, or submitting a project enquiry through our Contact page at https://vision-cloud.vercel.app/contact.'
+  },
+  {
+    id: 'faq-aeo-start-website',
+    category: 'Timeline',
+    question: 'What is the process for starting a website development project?',
+    answer: 'You start by sharing your business goals, required pages, and features through our Contact form, WhatsApp, or email. We then hold a technical discovery discussion, prepare a clear scope and milestone roadmap, design responsive layouts for review, build and test the website, and deploy it live with launch support.'
+  },
+  {
+    id: 'faq-aeo-ongoing-support',
+    category: 'Security & Maintenance',
+    question: 'Does Vision Cloud provide ongoing technical support?',
+    answer: 'Yes. After launch, Vision Cloud offers ongoing technical support and maintenance arrangements covering bug fixes, dependency and security updates, performance monitoring, and iterative feature enhancements based on agreed scope.'
+  },
+
+  // Detailed Engineering & Delivery Questions
   {
     id: 'faq-scope-services',
     category: 'General',
@@ -42,12 +93,6 @@ export const faqData: FAQItem[] = [
     category: 'General',
     question: 'What is required from our team during the engineering process?',
     answer: 'We value your time and keep our collaboration focused. We typically request one dedicated stakeholder point of contact for weekly or bi-weekly milestone check-ins, domain knowledge sharing during the initial discovery phase, and timely feedback on staging prototypes.'
-  },
-  {
-    id: 'faq-maintenance-support',
-    category: 'Security & Maintenance',
-    question: 'Do you provide ongoing maintenance, monitoring, and updates?',
-    answer: 'Yes. We offer structured monthly maintenance and observability packages that include 24/7 uptime monitoring, critical dependency upgrades, security patching, database optimization, and allocated engineering hours for ongoing iterative feature improvements.'
   },
   {
     id: 'faq-code-ownership',

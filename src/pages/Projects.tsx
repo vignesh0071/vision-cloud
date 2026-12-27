@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { Container } from '../components/common/Container';
 import { Badge } from '../components/common/Badge';
@@ -11,6 +12,7 @@ import type { ProjectItem, ProjectCategory } from '../types';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export const Projects: React.FC = () => {
+  const navigate = useNavigate();
   useDocumentTitle(
     'Engineering Projects & Work | Vision Cloud',
     'Explore our authentic software implementations, commercial web platforms, mobile applications, and infrastructure initiatives.'
@@ -393,7 +395,7 @@ export const Projects: React.FC = () => {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onInquire={(title) => {
-          window.location.href = `/contact?project=${encodeURIComponent(title)}`;
+          navigate(`/contact?project=${encodeURIComponent(title)}`);
         }}
       />
     </div>
