@@ -50,7 +50,7 @@ export const Home: React.FC = () => {
   const navigate = useNavigate();
   useDocumentTitle(
     'Vision Cloud | Software & Website Development in Thoothukudi',
-    'Vision Cloud is an independent digital engineering brand in Thoothukudi, Tamil Nadu building custom software, business websites, mobile apps, e-commerce platforms, and cloud solutions.'
+    'Vision Cloud in Thoothukudi, Tamil Nadu builds custom software, business websites, mobile apps, e-commerce stores, and cloud solutions for growing businesses.'
   );
 
   const [activeProjectModal, setActiveProjectModal] = useState<ProjectItem | null>(null);

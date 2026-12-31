@@ -1,5 +1,13 @@
 import { useEffect } from 'react';
-import { SITE_NAME_TITLE, SITE_DESCRIPTION, DEFAULT_OG_IMAGE, buildCanonicalUrl } from '../config/site';
+import {
+  SITE_NAME_TITLE,
+  SITE_DESCRIPTION,
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_WIDTH,
+  DEFAULT_OG_IMAGE_HEIGHT,
+  DEFAULT_OG_IMAGE_ALT,
+  buildCanonicalUrl
+} from '../config/site';
 
 export interface SEOOptions {
   title: string;
@@ -7,6 +15,7 @@ export interface SEOOptions {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
 }
 
@@ -40,6 +49,7 @@ export function useSEO({
   canonicalPath,
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageAlt = DEFAULT_OG_IMAGE_ALT,
   noindex = false
 }: SEOOptions): void {
   useEffect(() => {
@@ -64,11 +74,15 @@ export function useSEO({
     upsertMetaTag('property', 'og:description', description);
     upsertMetaTag('property', 'og:url', canonicalUrl);
     upsertMetaTag('property', 'og:image', ogImage);
+    upsertMetaTag('property', 'og:image:width', DEFAULT_OG_IMAGE_WIDTH);
+    upsertMetaTag('property', 'og:image:height', DEFAULT_OG_IMAGE_HEIGHT);
+    upsertMetaTag('property', 'og:image:alt', ogImageAlt);
 
     // Twitter / X Card
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', fullTitle);
     upsertMetaTag('name', 'twitter:description', description);
     upsertMetaTag('name', 'twitter:image', ogImage);
-  }, [title, description, canonicalPath, ogType, ogImage, noindex]);
+    upsertMetaTag('name', 'twitter:image:alt', ogImageAlt);
+  }, [title, description, canonicalPath, ogType, ogImage, ogImageAlt, noindex]);
 }

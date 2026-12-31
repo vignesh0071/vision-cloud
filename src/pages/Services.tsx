@@ -35,8 +35,8 @@ const serviceIcons: Record<string, React.ReactNode> = {
 
 export const Services: React.FC = () => {
   useDocumentTitle(
-    'Engineering & Software Services in Thoothukudi | Vision Cloud',
-    'Software development, website development, mobile apps, e-commerce platforms, cloud solutions, UI/UX design, and technical consulting in Thoothukudi, Tamil Nadu.'
+    'Software & Website Services in Thoothukudi | Vision Cloud',
+    'Custom software, business websites, mobile apps, e-commerce platforms, cloud solutions, and UI/UX engineering in Thoothukudi and southern Tamil Nadu.'
   );
 
   const location = useLocation();

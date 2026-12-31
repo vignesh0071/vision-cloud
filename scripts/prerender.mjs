@@ -1,15 +1,16 @@
 /**
  * Post-build static prerenderer for Vision Cloud (React + Vite SPA).
  *
- * Generates a dedicated dist/<route>/index.html for every indexable route with:
- * - Unique <title>, <meta name="description">, <link rel="canonical">
- * - Matching Open Graph & Twitter/X Card tags
- * - Valid route-scoped JSON-LD (BreadcrumbList, Service, FAQPage)
- * - Semantic fallback HTML inside <div id="root"> so non-JS crawlers & AI answer engines
- *   receive complete H1, copy, FAQs, and internal links immediately on HTTP 200.
+ * Generates static HTML for all 23 indexable routes (including dist/index.html for /):
+ * - Unique, SERP-sized <title> and <meta name="description">
+ * - Exact <link rel="canonical"> on https://visioncloud.co.in
+ * - Matching Open Graph & Twitter/X Card tags (with dimensions & alt text)
+ * - Route-scoped static JSON-LD (BreadcrumbList, Service, Person, FAQPage)
+ * - Rich semantic fallback HTML inside <div id="root"> so non-JS crawlers and
+ *   AI answer engines receive H1, authentic content, FAQs, and internal links.
  *
- * Client-side React mounts cleanly via createRoot(), replacing the fallback HTML with
- * the full interactive application with zero hydration mismatch warnings.
+ * React mounts via createRoot() and cleanly replaces <div id="root"> on load
+ * with zero duplicate content or hydration mismatch warnings.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -40,7 +41,7 @@ function buildBreadcrumbSchema(items) {
   };
 }
 
-function buildServiceSchema(name, serviceType, description, routePath) {
+function buildServiceSchema(name, serviceType, description, routePath, areaServed = 'Thoothukudi') {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -50,10 +51,23 @@ function buildServiceSchema(name, serviceType, description, routePath) {
     url: `${SITE_URL}${routePath}`,
     provider: { '@id': ORG_ID },
     areaServed: [
-      { '@type': 'City', name: 'Thoothukudi' },
+      { '@type': 'City', name: areaServed },
       { '@type': 'State', name: 'Tamil Nadu' },
       { '@type': 'Country', name: 'India' }
     ]
+  };
+}
+
+function buildPersonSchema(person, routePath) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: person.name,
+    jobTitle: person.jobTitle,
+    description: person.description,
+    url: `${SITE_URL}${routePath}`,
+    knowsAbout: person.knowsAbout,
+    worksFor: { '@id': ORG_ID }
   };
 }
 
@@ -75,10 +89,19 @@ const commonLinksHtml = `
     <a href="/services">Services</a> |
     <a href="/website-development-thoothukudi">Website Development</a> |
     <a href="/software-development-thoothukudi">Software Development</a> |
-    <a href="/app-development-thoothukudi">Mobile App Development</a> |
-    <a href="/ecommerce-development-thoothukudi">E-commerce Development</a> |
+    <a href="/app-development-thoothukudi">Mobile Apps</a> |
+    <a href="/ecommerce-development-thoothukudi">E-commerce</a> |
     <a href="/digital-solutions-thoothukudi">Digital Solutions</a> |
+    <a href="/website-development-tiruchendur">Tiruchendur</a> |
+    <a href="/website-development-kovilpatti">Kovilpatti</a> |
+    <a href="/website-development-sathankulam">Sathankulam</a> |
+    <a href="/software-development-tirunelveli">Tirunelveli</a> |
+    <a href="/about">About</a> |
+    <a href="/team">Team</a> |
+    <a href="/products">Products</a> |
     <a href="/projects">Projects</a> |
+    <a href="/process">Process</a> |
+    <a href="/innovation-lab">Innovation Lab</a> |
     <a href="/faq">FAQ</a> |
     <a href="/contact">Contact</a>
   </nav>
@@ -129,22 +152,81 @@ const coreFaqs = [
 
 const routes = [
   {
-    path: '/services',
-    title: 'Engineering & Software Services in Thoothukudi | Vision Cloud',
+    path: '/',
+    title: 'Vision Cloud | Software & Website Development in Thoothukudi',
     description:
-      'Software development, website development, mobile apps, e-commerce platforms, cloud solutions, UI/UX design, and technical consulting in Thoothukudi, Tamil Nadu.',
+      'Vision Cloud in Thoothukudi, Tamil Nadu builds custom software, business websites, mobile apps, e-commerce stores, and cloud solutions for growing businesses.',
+    h1: 'Engineering Digital Experiences That Move Business Forward.',
+    body:
+      'Vision Cloud is an independent digital engineering brand in Thoothukudi, Tamil Nadu focused on reliable software, modern websites, mobile applications, e-commerce platforms, and cloud solutions for businesses across southern Tamil Nadu and India.',
+    sections: [
+      {
+        heading: 'Core Engineering Services',
+        items: [
+          'Custom Software Engineering — tailored backend systems, APIs, booking tools, and operational dashboards.',
+          'Website & Web Application Development — mobile-first business websites engineered for speed, accessibility, and technical SEO.',
+          'Mobile Application Development — cross-platform iOS and Android apps built with React Native and Expo.',
+          'E-commerce Website Development — responsive online storefronts, B2B catalogs, and order management tools.',
+          'Cloud Solutions & Infrastructure — containerized deployments, CI/CD pipelines, SSL, and edge caching.',
+          'UI/UX Design Systems & Technical Consulting — accessible interfaces, design tokens, and architecture reviews.'
+        ]
+      },
+      {
+        heading: 'Selected Engineering Work',
+        items: [
+          'Eshaka Cabs (Completed) — regional cab booking website for Thoothukudi & Tuticorin with one-way/round-trip scheduling and WhatsApp dispatch.',
+          'SPL Courier (Completed) — commercial courier and logistics website for SPL Worldwide Express in Thoothukudi covering domestic and international cargo.',
+          'Vynex Messenger (In Development) — private React Native messaging app built with Firebase Phone Authentication and Cloud Firestore real-time sync.',
+          'Vision Cloud Server (Deployment in Progress) — dedicated Ubuntu Linux host, Docker Compose, Nginx reverse proxy, and Let’s Encrypt TLS automation.'
+        ]
+      },
+      {
+        heading: 'Verified Service Areas',
+        paragraphs: [
+          'Primary hub: Thoothukudi (Tuticorin), Tamil Nadu, India. Also serving Tiruchendur, Kayalpattinam, Arumuganeri, Authoor, Kovilpatti, Ettayapuram, Vilathikulam, Sathankulam, Nazareth, Srivaikuntam, Ottapidaram, Tirunelveli, Palayamkottai, and Tenkasi remotely without claiming separate physical branch offices.'
+        ]
+      }
+    ]
+  },
+  {
+    path: '/services',
+    title: 'Software & Website Services in Thoothukudi | Vision Cloud',
+    description:
+      'Custom software, business websites, mobile apps, e-commerce platforms, cloud solutions, and UI/UX engineering in Thoothukudi and southern Tamil Nadu.',
     h1: 'Purpose-Built Software Engineering for Scale and Speed.',
-    body: 'Vision Cloud provides custom software engineering, web application development, mobile apps, cloud infrastructure, UI/UX design systems, AI workflows, and technical consulting for businesses in Thoothukudi and across Tamil Nadu.',
+    body: 'Vision Cloud combines architectural rigor, modern toolchains, and human-centered design to engineer reliable digital products for businesses in Thoothukudi, Tamil Nadu, and India.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Engineering Services', path: '/services' }
+    ],
+    sections: [
+      {
+        heading: 'Eight Engineering Disciplines',
+        items: [
+          '01. Custom Software Engineering (TypeScript, Node.js, Go, PostgreSQL, Redis, Docker)',
+          '02. Web Application Development (React 19, Next.js, TypeScript, Vite, Tailwind CSS)',
+          '03. Mobile Application Development (React Native, Expo, TypeScript, SQLite, iOS & Android)',
+          '04. Cloud Solutions & Infrastructure (AWS, Docker, Kubernetes, Cloudflare, GitHub Actions)',
+          '05. UI/UX & Digital Product Design (Figma, Design Tokens, WCAG 2.1 AA)',
+          '06. AI and Intelligent Systems (Python, RAG pipelines, pgvector, FastAPI)',
+          '07. Enterprise Business Systems (ERPs, inventory workflows, RBAC, audit logging)',
+          '08. Technical Consulting & Architecture Review (threat modeling, code audits, roadmaps)'
+        ]
+      },
+      {
+        heading: 'Service Areas Across Southern Tamil Nadu',
+        paragraphs: [
+          'Focused regional coverage for Thoothukudi (Tuticorin), Tiruchendur, Kayalpattinam, Kovilpatti, Ettayapuram, Sathankulam, Nazareth, Srivaikuntam, Tirunelveli, Palayamkottai, and Tenkasi.'
+        ]
+      }
     ]
   },
   {
     path: '/website-development-thoothukudi',
+    areaServed: 'Thoothukudi',
     title: 'Website Development Company in Thoothukudi | Vision Cloud',
     description:
-      'Independent website development in Thoothukudi, Tamil Nadu. Vision Cloud builds fast, mobile-first business websites, service portals, and SEO-ready web platforms.',
+      'Independent website development in Thoothukudi, Tamil Nadu. Fast, mobile-first business websites, service portals, and SEO-ready web platforms by Vision Cloud.',
     h1: 'Website Development in Thoothukudi Built for Speed and Clarity.',
     body: 'Vision Cloud designs and engineers custom, mobile-first business websites and web applications for organizations in Thoothukudi and across Tamil Nadu. Contact +91 90872 40937 or ind.visioncloud@gmail.com to start your website project.',
     serviceType: 'Website Development',
@@ -168,9 +250,10 @@ const routes = [
   },
   {
     path: '/software-development-thoothukudi',
+    areaServed: 'Thoothukudi',
     title: 'Software Development Company in Thoothukudi | Vision Cloud',
     description:
-      'Custom software development in Thoothukudi, Tamil Nadu. Vision Cloud builds scalable backend systems, business automation tools, booking platforms, and APIs.',
+      'Custom software development in Thoothukudi, Tamil Nadu. Scalable backend systems, business automation tools, booking platforms, and APIs by Vision Cloud.',
     h1: 'Custom Software Development in Thoothukudi.',
     body: 'Vision Cloud engineers reliable backend systems, operational dashboards, booking platforms, and tailored business software for teams in Thoothukudi and across Tamil Nadu.',
     serviceType: 'Custom Software Development',
@@ -194,9 +277,10 @@ const routes = [
   },
   {
     path: '/app-development-thoothukudi',
+    areaServed: 'Thoothukudi',
     title: 'Mobile App Development in Thoothukudi | Vision Cloud',
     description:
-      'Mobile app development in Thoothukudi, Tamil Nadu. Vision Cloud builds responsive iOS and Android applications using React Native with secure cloud APIs.',
+      'Mobile app development in Thoothukudi, Tamil Nadu. Vision Cloud builds responsive iOS and Android apps with React Native and secure cloud APIs.',
     h1: 'Mobile App Development in Thoothukudi for iOS & Android.',
     body: 'Vision Cloud engineers cross-platform mobile applications for Android and iOS using React Native and Expo, with offline-capable workflows and secure cloud API integration.',
     serviceType: 'Mobile Application Development',
@@ -220,9 +304,10 @@ const routes = [
   },
   {
     path: '/ecommerce-development-thoothukudi',
-    title: 'E-commerce Website Development in Thoothukudi | Vision Cloud',
+    areaServed: 'Thoothukudi',
+    title: 'E-commerce Development in Thoothukudi | Vision Cloud',
     description:
-      'Custom e-commerce website development in Thoothukudi, Tamil Nadu. Vision Cloud builds fast online stores with product catalogs, checkout flows, and inventory tools.',
+      'Custom e-commerce website development in Thoothukudi, Tamil Nadu. Fast online stores with product catalogs, checkout flows, and inventory dashboards.',
     h1: 'E-commerce Website Development in Thoothukudi.',
     body: 'Vision Cloud builds responsive online storefronts with mobile-first product catalogs, cart and checkout workflows, inventory dashboards, and payment integration options for businesses in Thoothukudi and India.',
     serviceType: 'E-commerce Website Development',
@@ -246,9 +331,10 @@ const routes = [
   },
   {
     path: '/digital-solutions-thoothukudi',
-    title: 'Digital Solutions & IT Services in Thoothukudi | Vision Cloud',
+    areaServed: 'Thoothukudi',
+    title: 'Digital Solutions & IT in Thoothukudi | Vision Cloud',
     description:
-      'Independent digital solutions and IT engineering services in Thoothukudi, Tamil Nadu: cloud deployment, UI/UX design, AI workflow automation, and technical consulting.',
+      'Digital solutions and IT services in Thoothukudi, Tamil Nadu: cloud deployment, UI/UX design, workflow automation, and technical consulting by Vision Cloud.',
     h1: 'Digital Solutions & IT Services in Thoothukudi.',
     body: 'Vision Cloud provides cloud infrastructure, UI/UX design systems, practical AI and workflow automation, and independent technical consulting for businesses in Thoothukudi and Tamil Nadu.',
     serviceType: 'Digital Solutions and IT Services',
@@ -275,7 +361,7 @@ const routes = [
     areaServed: 'Tiruchendur',
     title: 'Website Development Near Tiruchendur | Vision Cloud',
     description:
-      'Mobile-first website development for businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor. Fast websites, booking portals, and online enquiries by Vision Cloud.',
+      'Mobile-first website development for Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor businesses. Fast sites and WhatsApp enquiry flows.',
     h1: 'Website Development for Tiruchendur & Coastal Businesses.',
     body: 'Vision Cloud supports hotels, lodges, retail shops, travel operators, and local service businesses in Tiruchendur, Kayalpattinam, Arumuganeri, and Authoor with fast, mobile-first websites.',
     serviceType: 'Website Development',
@@ -300,9 +386,9 @@ const routes = [
   {
     path: '/website-development-kovilpatti',
     areaServed: 'Kovilpatti',
-    title: 'Website & E-commerce Development Near Kovilpatti | Vision Cloud',
+    title: 'Website & E-commerce in Kovilpatti | Vision Cloud',
     description:
-      'Business websites, B2B product catalogs, and e-commerce development for Kovilpatti, Ettayapuram, and Vilathikulam manufacturers, wholesalers, and traders.',
+      'Business websites, B2B product catalogs, and e-commerce development for Kovilpatti, Ettayapuram, and Vilathikulam manufacturers and wholesalers.',
     h1: 'Websites & Online Catalogs for Kovilpatti Trade & Industry.',
     body: 'Vision Cloud helps manufacturers, food and confectionery brands, wholesalers, and growing businesses across Kovilpatti, Ettayapuram, and Vilathikulam build credible digital storefronts and B2B product catalogs.',
     serviceType: 'Website Development',
@@ -327,9 +413,9 @@ const routes = [
   {
     path: '/website-development-sathankulam',
     areaServed: 'Sathankulam',
-    title: 'Website Development Near Sathankulam & Srivaikuntam | Vision Cloud',
+    title: 'Website Development Near Sathankulam | Vision Cloud',
     description:
-      'Professional business websites for Sathankulam, Nazareth, and Srivaikuntam. Mobile-first sites for schools, clinics, local shops, and service businesses by Vision Cloud.',
+      'Professional mobile-first websites for Sathankulam, Nazareth, and Srivaikuntam schools, clinics, local shops, and service businesses.',
     h1: 'Professional Websites for Sathankulam, Nazareth & Srivaikuntam.',
     body: 'Vision Cloud builds clean, mobile-first websites for small businesses, schools, clinics, and service providers across Sathankulam, Nazareth, and Srivaikuntam.',
     serviceType: 'Website Development',
@@ -356,7 +442,7 @@ const routes = [
     areaServed: 'Tirunelveli',
     title: 'Software & App Development in Tirunelveli | Vision Cloud',
     description:
-      'Custom software development, web applications, and mobile apps for businesses in Tirunelveli, Palayamkottai, and Tenkasi. Independent engineering by Vision Cloud.',
+      'Custom software development, web applications, and mobile apps for businesses in Tirunelveli, Palayamkottai, and Tenkasi by Vision Cloud.',
     h1: 'Custom Software & App Development for Tirunelveli & Southern Tamil Nadu.',
     body: 'For growing enterprises, institutions, healthcare groups, and startups across Tirunelveli, Palayamkottai, and Tenkasi, Vision Cloud delivers custom software systems, web applications, and cross-platform mobile apps.',
     serviceType: 'Custom Software Development',
@@ -382,80 +468,157 @@ const routes = [
     path: '/about',
     title: 'About Vision Cloud | Independent Digital Engineering',
     description:
-      'Learn about Vision Cloud, an independent digital engineering brand building reliable software, modern websites, and scalable digital systems.',
+      'Learn about Vision Cloud, an independent digital engineering brand in Thoothukudi building reliable software, websites, mobile apps, and cloud systems.',
     h1: 'About Vision Cloud.',
-    body: 'Vision Cloud is an independent digital engineering brand serving Thoothukudi, Tamil Nadu, and India with reliable software, professional websites, mobile apps, and cloud solutions.',
+    body: 'Vision Cloud is an independent digital engineering brand serving Thoothukudi (Tuticorin), Tamil Nadu, and India with durable software, professional websites, mobile apps, and cloud solutions.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about' }
+    ],
+    sections: [
+      {
+        heading: 'How We Work',
+        paragraphs: [
+          'Vision Cloud treats software as durable business architecture rather than disposable code. Clients work directly with engineering leadership across discovery, system design, iterative development, QA, and deployment.',
+          'We do not fabricate office locations, client logos, ratings, or revenue claims. All project showcases transparently state their real implementation scope and current status.'
+        ]
+      }
     ]
   },
   {
     path: '/team',
-    title: 'Team & Engineering Leadership | Vision Cloud',
+    title: 'Leadership Team & Architects | Vision Cloud',
     description:
-      'Meet the engineering leadership and technical architects behind Vision Cloud.',
+      'Meet the four engineering leaders shaping Vision Cloud’s software architecture, full-stack systems, frontend design, and mobile platforms.',
     h1: 'Vision Cloud Team & Leadership.',
-    body: 'Meet the independent architects and engineers leading server systems, frontend design architecture, and mobile platforms at Vision Cloud.',
+    body: 'Meet the independent architects and engineers leading server systems, systems strategy, frontend design architecture, and mobile platforms at Vision Cloud.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Team', path: '/team' }
+    ],
+    sections: [
+      {
+        heading: 'Engineering Leadership',
+        items: [
+          'Mr. Kesevean M — Chief Technology Officer & Full-Stack Architect (Core Architecture & Server Engineering)',
+          'Mr. Keerthi Kannan S — Lead Software Architect & Innovation Strategist (Systems Architecture & Advanced Solutions)',
+          'Mr. Vignesh V — Design Director & Principal Frontend Architect (UI/UX Architecture & Frontend Engineering)',
+          'Mr. Govindha Rajan K — Mobile Engineering Lead & Client Platforms Architect (Mobile Client Applications)'
+        ]
+      }
     ]
   },
   {
     path: '/team/kesevean-m',
     title: 'Mr. Kesevean M — CTO & Full-Stack Architect | Vision Cloud',
-    description: 'Profile of Mr. Kesevean M, Chief Technology Officer & Full-Stack Architect at Vision Cloud.',
+    description:
+      'Profile of Mr. Kesevean M, CTO & Full-Stack Architect at Vision Cloud leading core architecture, APIs, and distributed server engineering.',
     h1: 'Mr. Kesevean M',
-    body: 'Chief Technology Officer & Full-Stack Architect focusing on core architecture and server engineering at Vision Cloud.',
+    body: 'Chief Technology Officer & Full-Stack Architect directing Vision Cloud’s core engineering standards, database schemas, REST/GraphQL API contracts, and server architectures.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Team', path: '/team' },
       { name: 'Mr. Kesevean M', path: '/team/kesevean-m' }
-    ]
+    ],
+    person: {
+      name: 'Mr. Kesevean M',
+      jobTitle: 'Chief Technology Officer & Full-Stack Architect',
+      description:
+        'Directs Vision Cloud’s core engineering standards, server architectures, and full-stack technical frameworks.',
+      knowsAbout: [
+        'Core Architecture',
+        'Server Engineering',
+        'Distributed Systems',
+        'API Contract Design',
+        'Database Topology'
+      ]
+    }
   },
   {
     path: '/team/keerthi-kannan-s',
-    title: 'Mr. Keerthi Kannan S — Lead Software Architect | Vision Cloud',
-    description: 'Profile of Mr. Keerthi Kannan S, Lead Software Architect & Innovation Strategist at Vision Cloud.',
+    title: 'Mr. Keerthi Kannan S — Lead Architect | Vision Cloud',
+    description:
+      'Profile of Mr. Keerthi Kannan S, Lead Software Architect & Innovation Strategist at Vision Cloud focusing on systems architecture and R&D.',
     h1: 'Mr. Keerthi Kannan S',
-    body: 'Lead Software Architect & Innovation Strategist focusing on systems architecture and advanced solutions at Vision Cloud.',
+    body: 'Lead Software Architect & Innovation Strategist architecting enterprise system blueprints, evaluating algorithmic trade-offs, and guiding Vision Cloud Innovation Lab R&D.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Team', path: '/team' },
       { name: 'Mr. Keerthi Kannan S', path: '/team/keerthi-kannan-s' }
-    ]
+    ],
+    person: {
+      name: 'Mr. Keerthi Kannan S',
+      jobTitle: 'Lead Software Architect & Innovation Strategist',
+      description:
+        'Architects complex enterprise system blueprints and directs research into advanced software solutions at Vision Cloud.',
+      knowsAbout: [
+        'Systems Architecture',
+        'Advanced Solutions',
+        'Architectural Modeling',
+        'Algorithmic Systems',
+        'Technical R&D'
+      ]
+    }
   },
   {
     path: '/team/vignesh-v',
-    title: 'Mr. Vignesh V — Design Director & Principal Frontend Architect | Vision Cloud',
-    description: 'Profile of Mr. Vignesh V, Design Director & Principal Frontend Architect at Vision Cloud.',
+    title: 'Mr. Vignesh V — Frontend Architect | Vision Cloud',
+    description:
+      'Profile of Mr. Vignesh V, Design Director & Principal Frontend Architect at Vision Cloud leading UI/UX systems, accessibility, and React apps.',
     h1: 'Mr. Vignesh V',
-    body: 'Design Director & Principal Frontend Architect focusing on UI/UX architecture and frontend engineering at Vision Cloud.',
+    body: 'Design Director & Principal Frontend Architect unifying brand aesthetics with accessible, responsive, high-performance React and TypeScript interfaces at Vision Cloud.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Team', path: '/team' },
       { name: 'Mr. Vignesh V', path: '/team/vignesh-v' }
-    ]
+    ],
+    person: {
+      name: 'Mr. Vignesh V',
+      jobTitle: 'Design Director & Principal Frontend Architect',
+      description:
+        'Leads digital product design architecture and modern frontend engineering at Vision Cloud.',
+      knowsAbout: [
+        'UI/UX Architecture',
+        'Frontend Engineering',
+        'Design Token Systems',
+        'Web Accessibility (WCAG)',
+        'Interaction Design'
+      ]
+    }
   },
   {
     path: '/team/govindha-rajan-k',
-    title: 'Mr. Govindha Rajan K — Mobile Engineering Lead | Vision Cloud',
-    description: 'Profile of Mr. Govindha Rajan K, Mobile Engineering Lead & Client Platforms Architect at Vision Cloud.',
+    title: 'Mr. Govindha Rajan K — Mobile Lead | Vision Cloud',
+    description:
+      'Profile of Mr. Govindha Rajan K, Mobile Engineering Lead & Client Platforms Architect at Vision Cloud leading iOS and Android development.',
     h1: 'Mr. Govindha Rajan K',
-    body: 'Mobile Engineering Lead & Client Platforms Architect focusing on mobile client applications and device platforms at Vision Cloud.',
+    body: 'Mobile Engineering Lead & Client Platforms Architect building offline-first iOS and Android applications, native device integrations, and resilient cloud sync at Vision Cloud.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Team', path: '/team' },
       { name: 'Mr. Govindha Rajan K', path: '/team/govindha-rajan-k' }
-    ]
+    ],
+    person: {
+      name: 'Mr. Govindha Rajan K',
+      jobTitle: 'Mobile Engineering Lead & Client Platforms Architect',
+      description:
+        'Heads mobile client platform development across iOS and Android ecosystems at Vision Cloud.',
+      knowsAbout: [
+        'Mobile Engineering',
+        'Client Platforms',
+        'Offline Data Synchronization',
+        'Native Device APIs',
+        'Cross-Platform Architecture'
+      ]
+    }
   },
   {
     path: '/products',
-    title: 'Products & Digital Platforms | Vision Cloud',
-    description: 'Explore digital products and software platforms engineered by Vision Cloud.',
+    title: 'Products & Internal Tooling | Vision Cloud',
+    description:
+      'Explore Vision Cloud’s internal developer tooling, telemetry aggregators, and workflow orchestration engines, clearly labeled by development status.',
     h1: 'Vision Cloud Product Portfolio.',
-    body: 'Explore digital platforms, software products, and engineering tools developed by Vision Cloud.',
+    body: 'Internal software tooling, developer utilities, and workflow platforms developed by Vision Cloud, transparently labeled by real engineering status.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Products', path: '/products' }
@@ -463,21 +626,34 @@ const routes = [
   },
   {
     path: '/projects',
-    title: 'Engineering Projects & Work | Vision Cloud',
-    description: 'Explore authentic software implementations, commercial web platforms, mobile applications, and infrastructure initiatives built by Vision Cloud.',
+    title: 'Engineering Projects & Case Studies | Vision Cloud',
+    description:
+      'Explore authentic software implementations, commercial websites, mobile applications, and infrastructure initiatives built by Vision Cloud.',
     h1: 'Engineering Projects & Work.',
-    body: 'Commercial web platforms, booking systems, mobile applications, and infrastructure initiatives engineered by Vision Cloud.',
+    body: 'Authentic commercial client deployments and actively developed engineering initiatives—transparently reporting implemented scope, technologies, and delivery status.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Projects', path: '/projects' }
+    ],
+    sections: [
+      {
+        heading: 'Featured Client & Internal Projects',
+        items: [
+          'Eshaka Cabs (Completed) — Travel & cab booking website for Thoothukudi & Tuticorin featuring one-way/round-trip scheduling, fleet categories, and WhatsApp dispatch. Live: https://www.eshakacabs.in/',
+          'SPL Courier (Completed) — Commercial courier and logistics website for SPL Worldwide Express in Thoothukudi presenting domestic, international, and air cargo services. Live: https://splexpress.in/',
+          'Vynex Messenger (In Development) — Private React Native & TypeScript messaging app built with Firebase Phone/OTP Authentication and Cloud Firestore real-time sync.',
+          'Vision Cloud Server (Deployment in Progress) — Dedicated Ubuntu Server LTS, Docker Compose, Nginx reverse proxy, systemd supervision, and automated Let’s Encrypt TLS.'
+        ]
+      }
     ]
   },
   {
     path: '/process',
-    title: 'Engineering Process | Vision Cloud',
-    description: 'How Vision Cloud delivers software and websites through a clear, milestone-driven engineering process.',
+    title: '8-Stage Engineering Process | Vision Cloud',
+    description:
+      'Explore Vision Cloud’s 8-stage engineering process: discovery, requirements, planning, UI/UX design, development, QA testing, launch, and support.',
     h1: 'Our Engineering Process.',
-    body: 'Vision Cloud delivers reliable websites, apps, and software through structured discovery, design, iterative development, testing, deployment, and ongoing support.',
+    body: 'Vision Cloud delivers reliable websites, apps, and software through structured discovery, system planning, responsive design, iterative development, QA verification, deployment, and ongoing support.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Process', path: '/process' }
@@ -485,10 +661,11 @@ const routes = [
   },
   {
     path: '/innovation-lab',
-    title: 'Innovation Lab & R&D | Vision Cloud',
-    description: 'Technical research, architecture experiments, and emerging software paradigms explored by Vision Cloud.',
+    title: 'Innovation Lab & Technical R&D | Vision Cloud',
+    description:
+      'Technical explorations at Vision Cloud: local-first CRDT sync, edge-hosted small language models, and WebAssembly performance pipelines.',
     h1: 'Vision Cloud Innovation Lab.',
-    body: 'Research, prototypes, and technical evaluations exploring reliable modern software engineering patterns.',
+    body: 'Research, prototypes, and technical evaluations exploring reliable modern software engineering patterns before applying them to client systems.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'Innovation Lab', path: '/innovation-lab' }
@@ -498,7 +675,7 @@ const routes = [
     path: '/faq',
     title: 'Frequently Asked Questions | Vision Cloud',
     description:
-      'Answers to common questions about Vision Cloud’s website development, custom software, mobile apps, e-commerce, Thoothukudi service coverage, contact details, and ongoing support.',
+      'Clear answers about Vision Cloud’s websites, custom software, mobile apps, e-commerce, Thoothukudi service areas, contact details, and support.',
     h1: 'Frequently Asked Questions.',
     body: 'Clear answers about Vision Cloud services, website development in Thoothukudi, custom software, mobile apps, e-commerce, contact details, project process, and ongoing support.',
     breadcrumbs: [
@@ -524,7 +701,7 @@ const routes = [
 let count = 0;
 
 for (const route of routes) {
-  const canonical = `${SITE_URL}${route.path}`;
+  const canonical = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
   let html = template;
 
   // Title
@@ -584,6 +761,12 @@ for (const route of routes) {
       )
     });
   }
+  if (route.person) {
+    schemas.push({
+      id: `person-${route.path.split('/').pop()}`,
+      data: buildPersonSchema(route.person, route.path)
+    });
+  }
   if (route.faqs && route.faqs.length > 0) {
     schemas.push({
       id: route.path === '/faq' ? 'faq-page' : `faq-${route.path.slice(1)}`,
@@ -603,6 +786,17 @@ for (const route of routes) {
   }
 
   // Inject clean semantic fallback inside #root for non-JS crawlers & AI answer engines
+  const sectionsHtml = (route.sections || [])
+    .map((sec) => {
+      const pHtml = (sec.paragraphs || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('');
+      const ulHtml =
+        sec.items && sec.items.length > 0
+          ? `<ul>${sec.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+          : '';
+      return `<section><h2>${escapeHtml(sec.heading)}</h2>${pHtml}${ulHtml}</section>`;
+    })
+    .join('');
+
   const faqHtml =
     route.faqs && route.faqs.length > 0
       ? `<section><h2>Frequently Asked Questions</h2>${route.faqs
@@ -610,14 +804,18 @@ for (const route of routes) {
           .join('')}</section>`
       : '';
 
-  const fallbackHtml = `<div id="root"><main style="max-width:860px;margin:2rem auto;padding:1.5rem;font-family:Manrope,system-ui,sans-serif;color:#302722;"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.body)}</p>${faqHtml}<p>Contact: <a href="tel:+919087240937">+91 90872 40937</a> · <a href="mailto:ind.visioncloud@gmail.com">ind.visioncloud@gmail.com</a></p>${commonLinksHtml}</main></div>`;
+  const fallbackHtml = `<div id="root"><main style="max-width:860px;margin:2rem auto;padding:1.5rem;font-family:Manrope,system-ui,sans-serif;color:#302722;"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.body)}</p>${sectionsHtml}${faqHtml}<p>Contact: <a href="tel:+919087240937">+91 90872 40937</a> · <a href="mailto:ind.visioncloud@gmail.com">ind.visioncloud@gmail.com</a></p>${commonLinksHtml}</main></div>`;
 
   html = html.replace('<div id="root"></div>', fallbackHtml);
 
-  const outDir = path.join(DIST_DIR, route.path.replace(/^\//, ''));
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf-8');
+  const outFile =
+    route.path === '/'
+      ? path.join(DIST_DIR, 'index.html')
+      : path.join(DIST_DIR, route.path.replace(/^\//, ''), 'index.html');
+
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
+  fs.writeFileSync(outFile, html, 'utf-8');
   count += 1;
 }
 
-console.log(`[prerender] Generated ${count} static route HTML files in dist/`);
+console.log(`[prerender] Generated ${count} static route HTML files in dist/ (including /index.html)`);
