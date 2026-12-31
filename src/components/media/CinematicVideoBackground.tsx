@@ -94,6 +94,15 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
     };
     document.addEventListener('visibilitychange', handleVisibility);
 
+    // Retry autoplay once on first user interaction if a browser deferred initial autoplay
+    const handleFirstInteraction = () => {
+      if (video.paused) {
+        attemptPlay(video);
+      }
+    };
+    window.addEventListener('pointerdown', handleFirstInteraction, { once: true, passive: true });
+    window.addEventListener('touchstart', handleFirstInteraction, { once: true, passive: true });
+
     let observer: IntersectionObserver | null = null;
     if ('IntersectionObserver' in window && containerRef.current) {
       observer = new IntersectionObserver(
@@ -113,22 +122,25 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
 
     return () => {
       document.removeEventListener('visibilitychange', handleVisibility);
+      window.removeEventListener('pointerdown', handleFirstInteraction);
+      window.removeEventListener('touchstart', handleFirstInteraction);
       if (observer) observer.disconnect();
     };
   }, [prefersReducedMotion, hasError, activeSrc, attemptPlay]);
 
   const markReadyIfFramesAvailable = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.currentTarget;
-    if (video.readyState >= 2) {
+    if (video.readyState >= 2 && !video.paused && video.currentTime > 0) {
       setVideoReady(true);
     }
   };
 
   const handleVideoLoadedData = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.currentTarget;
-    markReadyIfFramesAvailable(e);
     if (video.paused) {
       attemptPlay(video);
+    } else if (video.readyState >= 2 && video.currentTime > 0) {
+      setVideoReady(true);
     }
   };
 
