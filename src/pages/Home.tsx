@@ -68,10 +68,10 @@ export const Home: React.FC = () => {
       {/* SECTION A: CINEMATIC HERO */}
       <section className="hero-viewport">
         <CinematicVideoBackground
-          videoSrc="/videos/vision-hero-loop.mp4?v=2"
-          mobileVideoSrc="/videos/vision-hero-loop-mobile.mp4?v=2"
-          posterSrc="/images/vision-hero-mocha.jpg"
-          posterWebp="/images/vision-hero-mocha.webp"
+          videoSrc="/videos/hero-background.mp4"
+          mobileVideoSrc="/videos/hero-background.mp4"
+          posterSrc="/images/hero-background-poster.jpg"
+          posterWebp="/images/hero-background-poster.webp"
           overlayOpacity={0.52}
           overlayTheme="mocha"
           isHero={true}
