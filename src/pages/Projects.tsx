@@ -126,10 +126,12 @@ export const Projects: React.FC = () => {
                             loading="lazy"
                             className="project-card__image"
                           />
-                          <span className="project-card__overlay-pill">
-                            <span>Visit Live Website</span>
-                            <ExternalLink size={12} />
-                          </span>
+                          {!project.hideImageOverlay && (
+                            <span className="project-card__overlay-pill">
+                              <span>Visit Live Website</span>
+                              <ExternalLink size={12} />
+                            </span>
+                          )}
                         </a>
                       ) : (
                         <div

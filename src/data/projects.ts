@@ -54,6 +54,38 @@ export const projectsData: ProjectItem[] = [
     isConcept: false
   },
   {
+    id: 'mj-properties',
+    title: 'MJ Properties',
+    category: 'Websites & Platforms',
+    categories: ['Websites & Platforms'],
+    shortDescription: 'A professional real estate and construction website for MJ Properties, showcasing residential land and plots, buildings for sale, construction services and interior solutions, with structured enquiries and site-visit booking.',
+    fullDescription: 'MJ Properties is a digital platform designed to present land and residential plots, completed buildings, construction services and interior solutions in Thoothukudi and surrounding areas. The website provides structured business information, service-specific enquiries, WhatsApp communication and site-visit requests.',
+    objectives: [
+      'Present land, residential plots and buildings for sale.',
+      'Showcase construction and interior services.',
+      'Provide structured property and service enquiries.',
+      'Enable customers to request site visits.',
+      'Provide direct WhatsApp and email communication.'
+    ],
+    engineeringApproach: 'Built as a responsive multi-section real estate and construction website with structured service navigation, dedicated enquiry categories, and direct site-visit booking flows using clean semantic markup.',
+    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
+    architectureHighlights: [
+      'Integrated property discovery and structured enquiry experience.',
+      'Structured service navigation.',
+      'Dedicated enquiry categories.',
+      'Responsive desktop and mobile interface.',
+      'Site-visit and enquiry modal.',
+      'WhatsApp and email enquiry actions.',
+      'Business contact and location information.'
+    ],
+    status: 'Completed',
+    liveUrl: 'https://www.mjproperties.in/',
+    imageSrc: '/images/projects/mj-properties.png',
+    visualType: 'grid',
+    isConcept: false,
+    hideImageOverlay: true
+  },
+  {
     id: 'vynex-messenger',
     title: 'Vynex Messenger',
     category: 'Messaging & Mobile Apps',
