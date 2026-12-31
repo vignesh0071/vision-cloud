@@ -1444,6 +1444,10 @@
   transform: scale(1.03);
 }
 
+.project-card__image-link:active img {
+  transform: scale(0.985);
+}
+
 .project-card__overlay-pill {
   position: absolute;
   bottom: 0.85rem;

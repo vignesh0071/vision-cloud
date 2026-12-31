@@ -51,6 +51,7 @@ export interface ProjectItem {
   imageSrc: string;
   visualType?: 'grid' | 'analytics' | 'cube' | 'network' | 'server';
   isConcept?: boolean;
+  hideImageOverlay?: boolean;
 }
 
 export interface ProcessStage {

@@ -94,10 +94,12 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose, on
                   alt={project.title}
                   className="project-card__image"
                 />
-                <span className="project-card__overlay-pill">
-                  <span>Visit Live Website</span>
-                  <ExternalLink size={12} />
-                </span>
+                {!project.hideImageOverlay && (
+                  <span className="project-card__overlay-pill">
+                    <span>Visit Live Website</span>
+                    <ExternalLink size={12} />
+                  </span>
+                )}
               </a>
             ) : (
               <img
