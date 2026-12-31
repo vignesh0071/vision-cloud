@@ -130,16 +130,17 @@ export const CinematicVideoBackground: React.FC<CinematicVideoBackgroundProps> =
 
   const markReadyIfFramesAvailable = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.currentTarget;
-    if (video.readyState >= 2) {
+    if (video.readyState >= 2 && !video.paused && video.currentTime > 0) {
       setVideoReady(true);
     }
   };
 
   const handleVideoLoadedData = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     const video = e.currentTarget;
-    markReadyIfFramesAvailable(e);
     if (video.paused) {
       attemptPlay(video);
+    } else if (video.readyState >= 2 && video.currentTime > 0) {
+      setVideoReady(true);
     }
   };
 
