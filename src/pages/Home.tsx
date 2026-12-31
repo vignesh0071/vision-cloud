@@ -70,8 +70,8 @@ export const Home: React.FC = () => {
         <CinematicVideoBackground
           videoSrc="/videos/vision-hero-loop.mp4"
           mobileVideoSrc="/videos/vision-hero-loop-mobile.mp4"
-          posterSrc="/images/hero-background-poster.jpg"
-          posterWebp="/images/hero-background-poster.webp"
+          posterSrc="/images/vision-hero-mocha.jpg"
+          posterWebp="/images/vision-hero-mocha.webp"
           overlayOpacity={0.52}
           overlayTheme="mocha"
           isHero={true}
