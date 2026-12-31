@@ -14,7 +14,7 @@ import { buildFAQSchema } from '../config/site';
 export const FAQ: React.FC = () => {
   useDocumentTitle(
     'Frequently Asked Questions | Vision Cloud',
-    'Answers to common questions about Vision Cloud’s website development, custom software, mobile apps, e-commerce, Thoothukudi service coverage, contact details, and ongoing support.'
+    'Clear answers about Vision Cloud’s websites, custom software, mobile apps, e-commerce, Thoothukudi service areas, contact details, and support.'
   );
 
   const [searchQuery, setSearchQuery] = useState('');

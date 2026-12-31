@@ -11,6 +11,11 @@ export const SITE_DESCRIPTION =
   'Vision Cloud is an independent digital engineering brand in Thoothukudi, Tamil Nadu building reliable software, custom websites, mobile apps, e-commerce platforms, and cloud solutions.';
 export const SITE_LOCALE = 'en_IN';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/images/vision-hero-mocha.jpg`;
+export const DEFAULT_OG_IMAGE_WIDTH = '1376';
+export const DEFAULT_OG_IMAGE_HEIGHT = '768';
+export const DEFAULT_OG_IMAGE_ALT = 'Vision Cloud — Independent Digital Engineering architectural studio visual';
+/** Add only verified official profile URLs (LinkedIn, GitHub, Instagram, Google Business Profile). */
+export const VERIFIED_SAME_AS: readonly string[] = [];
 export const LOGO_URL = `${SITE_URL}/images/logo-dark.png`;
 export const PRIMARY_CITY = 'Thoothukudi';
 export const PRIMARY_REGION = 'Tamil Nadu';
@@ -87,7 +92,8 @@ export function buildOrganizationSchema() {
       'Cloud Solutions',
       'UI/UX Design',
       'Digital Solutions'
-    ]
+    ],
+    ...(VERIFIED_SAME_AS.length > 0 ? { sameAs: [...VERIFIED_SAME_AS] } : {})
   };
 }
 
